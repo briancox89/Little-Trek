@@ -101,8 +101,9 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .tree{position:relative;width:min(58vw,58vh);aspect-ratio:1}
 .crown{position:absolute;left:5%;top:0;width:90%;height:72%;background:radial-gradient(circle at 30% 40%,#5cc35a 0 30%,transparent 31%),radial-gradient(circle at 70% 38%,#55b84f 0 32%,transparent 33%),radial-gradient(circle at 50% 32%,#66cc5e 0 30%,transparent 31%),radial-gradient(circle at 50% 58%,#4caf50 0 36%,transparent 37%)}
 .trunk{position:absolute;left:43%;width:14%;top:55%;height:45%;background:#8d5a3b;border-radius:10px 10px 4px 4px}
-.apple{position:absolute;width:19%;transform:translate(-50%,-50%);transition:transform .35s,opacity .35s}
-.apple.gone{transform:translate(-50%,120%) scale(.3);opacity:0}
+.apple{position:absolute;width:29%;padding:2%;transform:translate(-50%,-50%);transition:transform .35s,opacity .35s;z-index:2}
+.apple svg{pointer-events:none}
+.apple.gone{transform:translate(-50%,120%) scale(.3);opacity:0;pointer-events:none}
 .side{display:flex;flex-direction:column;align-items:center;gap:1vh}
 .bignum{font-size:clamp(70px,14vh,140px);font-weight:700;line-height:1;color:#fff;text-shadow:0 6px 0 #2f8f46;min-height:1em}
 .basket{width:min(26vw,24vh);position:relative}
@@ -339,20 +340,25 @@ function choose(btns,isRight,onWrong){
 }
 
 /* ---------- counting stops ---------- */
-const SPOTS=[[28,22],[50,14],[72,22],[22,44],[44,36],[66,40],[80,48],[36,58],[60,60]];
+const SPOTS=[[22,20],[50,12],[78,20],[16,44],[43,38],[70,40],[86,50],[30,62],[58,62]];
+/* pick n apple spots that never crowd each other, so every apple is easy to tap */
+function appleSpots(n){for(;;){const out=[];for(const p of shuffle(SPOTS)){if(out.every(q=>Math.hypot(p[0]-q[0],p[1]-q[1])>=28))out.push(p);if(out.length===n)return out}}}
 async function apples(stage,c){
   const rounds=[3,4];
   for(const [r,n] of rounds.entries()){
     c.dots(rounds.length,r);
-    stage.innerHTML=`<div class="tree-wrap"><div class="tree"><div class="crown"></div><div class="trunk"></div>${shuffle(SPOTS).slice(0,n).map(([x,y])=>`<button class="apple" style="left:${x}%;top:${y}%" aria-label="apple">${S.apple()}</button>`).join('')}</div><div class="side"><div class="bignum" id="num"></div><div class="basket"><div class="in" id="in"></div>${S.basket('#b5703f')}</div></div></div>`;
+    stage.innerHTML=`<div class="tree-wrap"><div class="tree"><div class="crown"></div><div class="trunk"></div>${appleSpots(n).map(([x,y])=>`<button class="apple" style="left:${x}%;top:${y}%" aria-label="apple">${S.apple()}</button>`).join('')}</div><div class="side"><div class="bignum" id="num"></div><div class="basket"><div class="in" id="in"></div>${S.basket('#b5703f')}</div></div></div>`;
     c.say(r?'More apples grew! Tap each apple and count.':"Let's count the apples! Tap each apple.",true);
     let k=0;const num=$('#num'),inb=$('#in');
-    await new Promise(res=>stage.querySelectorAll('.apple').forEach(b=>b.onpointerdown=()=>{
-      if(b.disabled)return;b.disabled=true;k++;b.classList.add('gone');
+    /* a touch anywhere on the tree picks the nearest apple still hanging, if it is close enough */
+    await new Promise(res=>{const tree=stage.querySelector('.tree');tree.onpointerdown=e=>{
+      let b=null,bd=Infinity;
+      tree.querySelectorAll('.apple:not(.gone)').forEach(a=>{const r=a.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(d<bd&&d<r.width*.85){bd=d;b=a}});
+      if(!b)return;b.disabled=true;k++;b.classList.add('gone');
       inb.insertAdjacentHTML('beforeend',`<span>${S.apple()}</span>`);
       num.textContent=k;pop(num);sfx.ding(k-1);c.say(cap(W[k]));
-      if(k===n)res();
-    }));
+      if(k===n){tree.onpointerdown=null;res()}
+    }});
     await c.wait(900);sfx.yay();
     await c.say(`${cap(plural(n,'apple'))}! ${pick(PRAISE)}`);
   }
