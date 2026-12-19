@@ -2,16 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Little Trek">
+<meta name="theme-color" content="#7fd3ff">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Little Trek</title>
 <meta name="claude:search" content="A tablet-friendly learning game for three year olds with two adventure paths: Counting Woods and Rainbow Garden. A bunny guide speaks every instruction aloud, so no reading is needed. Children tap apples, ducks, carrots, balloons, bubbles, fruit and paint pots, earn a star at each stop and a sticker with confetti at the end of each path. A toddler counting and colors game in a bright illustrated storybook style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#25323b;--sky:#8fdcff;--grass:#6cc551;--sun:#ffd23f;--pink:#ff5c8a;--woods:#2f8f46;--garden:#ff8fb6}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+svg,img{-webkit-user-drag:none}
+html,body{height:100%;margin:0;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+html{position:fixed;inset:0;overflow:hidden}
 body{font-family:'Fredoka',ui-rounded,system-ui,sans-serif;color:var(--ink);background:var(--sky);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 #app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
@@ -62,17 +71,21 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .stk.off{opacity:.45;filter:grayscale(1)}
 
 /* trail */
-.trail{position:relative;flex:1;margin:0 3vw 2vh}
+.trail{position:relative;flex:1;margin:0 3vw 2vh;touch-action:none}
 .trail>svg{position:absolute;inset:0;width:100%;height:100%}
 .road{fill:none;stroke:#f3d9a4;stroke-width:46;stroke-linecap:round}
 .road2{fill:none;stroke:#fff;stroke-width:5;stroke-dasharray:14 16;stroke-linecap:round;opacity:.8}
+.ahead{fill:none;stroke:#ff5c8a;stroke-width:10;stroke-dasharray:1 22;stroke-linecap:round;animation:march .9s linear infinite}
 .stopb{position:absolute;width:clamp(84px,14vmin,140px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:6px solid #f0b44c;box-shadow:0 6px 0 #0002;display:grid;place-items:center}
 .stopb>svg{width:62%}
 .stopb.done{border-color:var(--sun);background:#fffbe0}
 .stopb.next{border-color:var(--pink);animation:pulse 1.4s ease-in-out infinite}
 .stopb .badge{position:absolute;right:-12%;top:-12%;width:46%}
 .flag{position:absolute;width:clamp(70px,12vmin,120px);transform:translate(-30%,-80%)}
-.guide{position:absolute;width:clamp(70px,12vmin,120px);transform:translate(-50%,-118%);pointer-events:none;transition:left .8s,top .8s}
+.guide{position:absolute;width:clamp(90px,15vmin,150px);padding:8px;transform:translate(-50%,-110%);z-index:4;touch-action:none;cursor:grab;filter:drop-shadow(0 6px 4px #0003)}
+.guide.can{animation:hop 1.6s ease-in-out infinite}
+.guide.held{animation:none;cursor:grabbing;transform:translate(-50%,-110%) scale(1.15)}
+.hand{position:absolute;left:0;top:0;font-size:clamp(52px,9vmin,84px);line-height:1;pointer-events:none;z-index:6;opacity:0;transform:translate(-40%,-6%);filter:drop-shadow(0 4px 4px #0005)}
 .go{position:absolute;right:3vw;bottom:3vh;height:clamp(90px,14vmin,130px);padding:0 40px;border-radius:70px;background:var(--pink);color:#fff;font-size:clamp(34px,6vmin,54px);font-weight:700;box-shadow:0 10px 0 #c23461;display:flex;align-items:center;gap:14px;z-index:3}
 .go svg{width:1em}
 .go:active{transform:translateY(8px);box-shadow:0 2px 0 #c23461}
@@ -129,10 +142,11 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .bub{animation:bob 3s ease-in-out infinite;transition:transform .2s,opacity .2s}
 .bub.popped{transform:scale(1.6);opacity:0;pointer-events:none}
 
-.fruit{width:min(24vw,26vh);animation:bob 2.4s ease-in-out infinite;transition:transform .7s,opacity .7s}
-.fruit.into{transform:translateY(60%) scale(.35);opacity:0}
-.bask{width:min(24vw,24vh);transition:transform .2s}
+.fruit{width:min(26vw,28vh);padding:2vmin;animation:bob 2.4s ease-in-out infinite;touch-action:none;cursor:grab;position:relative;z-index:4}
+.fruit.held{animation:none;cursor:grabbing;filter:drop-shadow(0 12px 8px #0004)}
+.bask{width:min(26vw,26vh);padding:1vmin;transition:transform .2s,filter .2s}
 .bask.yes{transform:scale(1.12)}
+.bask.over{transform:scale(1.15);filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 4px #fff)}
 
 .bfly{width:min(60vw,46vh)}
 .bfly.flutter svg{animation:flut .5s ease-in-out 4}
@@ -153,8 +167,13 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .conf i{position:absolute;top:-5%;width:14px;height:22px;border-radius:3px;animation:fall linear forwards}
 
 @keyframes pulse{50%{transform:scale(1.07)}}
+@keyframes hop{0%,60%,100%{transform:translate(-50%,-110%)}75%{transform:translate(-50%,-128%) rotate(-4deg)}88%{transform:translate(-50%,-110%) scale(1.06,.94)}}
+@keyframes march{to{stroke-dashoffset:-23}}
 .stopb.next{animation-name:pulse2}
 @keyframes pulse2{50%{transform:translate(-50%,-50%) scale(1.1)}}
+.stopb.no{animation:no2 .45s}.stopb.yes{animation:yes2 .6s}.guide.yes{animation:hop .6s}
+@keyframes no2{20%{transform:translate(calc(-50% - 14px),-50%)}40%{transform:translate(calc(-50% + 12px),-50%)}60%{transform:translate(calc(-50% - 8px),-50%)}}
+@keyframes yes2{40%{transform:translate(-50%,-50%) scale(1.2)}}
 @keyframes no{20%{transform:translateX(-14px) rotate(-4deg)}40%{transform:translateX(12px) rotate(3deg)}60%{transform:translateX(-8px)}80%{transform:translateX(5px)}}
 @keyframes yes{40%{transform:scale(1.18)}}
 @keyframes bob{50%{transform:translateY(-8%)}}
@@ -250,6 +269,35 @@ function unlock(){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&keep){keep.play().catch(()=>{});try{ac&&ac.resume()}catch(e){}}});
 document.addEventListener('pointerdown',()=>{if(keep&&keep.paused)keep.play().catch(()=>{});if(ac&&ac.state!=='running')ac.resume().catch(()=>{})},true);
+
+/* ---------- app feel: no pinch or double-tap zoom, no page scroll or bounce, no long-press menus ---------- */
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('selectstart',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+
+/* a pointing hand that slides along a list of points to show "drag like this".
+   It waits until the child has been idle a moment, and hides while busy() is true. */
+function hintLoop(layer,ptsFn,c,busy,delay=2200){
+  const h=document.createElement('div');h.className='hand';h.textContent='\u{1F446}';layer.appendChild(h);
+  let t0=performance.now()+delay;const ease=p=>p<.5?2*p*p:1-2*(1-p)*(1-p);
+  const step=now=>{
+    if(!c.live()||!h.isConnected)return;
+    if(busy()){h.style.opacity=0;t0=now+delay}
+    else if(now>t0){
+      const p=((now-t0)%2400)/1700;
+      if(p>1)h.style.opacity=0;
+      else{const pts=ptsFn();if(pts.length){const f=ease(p)*(pts.length-1),j=Math.floor(f),a=pts[j],b=pts[Math.min(j+1,pts.length-1)],u=f-j;
+        h.style.left=(a[0]+(b[0]-a[0])*u)+'px';h.style.top=(a[1]+(b[1]-a[1])*u)+'px';h.style.opacity=p<.12?p/.12:p>.85?(1-p)/.15:1}}
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  return{poke:()=>{t0=performance.now()+delay}};
+}
 
 /* ---------- state ---------- */
 const KEY='adventure-path-v1';
@@ -387,12 +435,51 @@ async function baskets(stage,c){
     c.dots(rounds.length,r);
     const opts=shuffle([t,...shuffle(MAIN.filter(x=>x!==t)).slice(0,2)]);
     const the=name==='blueberries'?'the blueberries':`the ${name}`;
-    stage.innerHTML=`<div class="fruit" id="fr">${art()}</div><div class="row">${opts.map(o=>`<button class="bask" data-c="${o}" aria-label="${o} basket">${S.basket(COL[o])}</button>`).join('')}</div>`;
-    c.say(`Put ${the} in the basket that matches its color!`,true);
-    await choose([...stage.querySelectorAll('.bask')],b=>b.dataset.c===t,b=>c.say(`That basket is ${b.dataset.c}. Look at ${the} again!`));
-    $('#fr').classList.add('into');sfx.yay();
+    stage.innerHTML=`<div class="fruit" id="fr" role="button" aria-label="${name}, drag me to a basket">${art()}</div><div class="row" id="bks">${opts.map(o=>`<button class="bask" data-c="${o}" aria-label="${o} basket">${S.basket(COL[o])}</button>`).join('')}</div>`;
+    c.say(`Drag ${the} into the basket that matches its color!`,true,`${art()}<b>\u{1F449}</b>${S.basket('#c8c8c8')}`);
+    await dragToBasket(stage,c,t,the);
+    sfx.yay();
     await c.say(`${cap(t)}! ${cap(the)} ${name==='blueberries'?'are':'is'} ${t}. ${pick(PRAISE)}`);
   }
+}
+/* drag the fruit to a basket; the wrong basket sends it gently back. Tapping a basket still works too. */
+function dragToBasket(stage,c,t,the){
+  const fr=$('#fr'),bs=[...stage.querySelectorAll('.bask')],row=$('#bks');
+  let drag=null,finished=false;
+  const rel=el=>{const a=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return[a.left+a.width/2-s.left,a.top+a.height/2-s.top]};
+  const hint=hintLoop(stage,()=>{const a=rel(fr),b=rel(row),n=24;return Array.from({length:n},(_,i)=>[a[0]+(b[0]-a[0])*i/(n-1),a[1]+(b[1]-a[1])*i/(n-1)])},c,()=>!!drag||finished);
+  const hit=(x,y)=>bs.find(b=>{const r=b.getBoundingClientRect(),m=r.width*.15;return x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m});
+  const clearOver=()=>bs.forEach(b=>b.classList.remove('over'));
+  const home=()=>{fr.style.transition='transform .45s cubic-bezier(.3,1.5,.5,1)';fr.style.transform='';setTimeout(()=>{if(!drag&&!finished){fr.classList.remove('held');fr.style.transition=''}},460)};
+  return new Promise(res=>{
+    const win=b=>{
+      finished=true;clearOver();bs.forEach(x=>x.onclick=null);fr.onpointerdown=fr.onpointermove=fr.onpointerup=fr.onpointercancel=null;
+      fr.classList.add('held');fr.style.transition='none';
+      const cur=fr.style.transform;fr.style.transform='';const a=fr.getBoundingClientRect(),z=b.getBoundingClientRect();fr.style.transform=cur;void fr.offsetWidth;
+      const dx=z.left+z.width/2-(a.left+a.width/2),dy=z.top+z.height*.45-(a.top+a.height/2);
+      fr.style.transition='transform .5s ease-in,opacity .5s ease-in';fr.style.transform=`translate(${dx}px,${dy}px) scale(.35)`;fr.style.opacity='0';
+      pop(b);b.classList.add('yes');sfx.ding(2);setTimeout(res,450);
+    };
+    const miss=b=>{nudge(b);sfx.boop();hint.poke();c.say(`That basket is ${b.dataset.c}. Look at ${the} again!`)};
+    const drop=b=>{if(b.dataset.c===t)win(b);else{home();miss(b)}};
+    bs.forEach(b=>b.onclick=()=>{if(!drag&&!finished){if(b.dataset.c===t)win(b);else miss(b)}});
+    fr.onpointerdown=e=>{
+      if(finished||drag)return;e.preventDefault();
+      try{fr.setPointerCapture(e.pointerId)}catch(_){}
+      fr.classList.add('held');fr.style.transition='none';
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY};sfx.pop();hint.poke();
+    };
+    fr.onpointermove=e=>{
+      if(!drag||e.pointerId!==drag.id)return;
+      fr.style.transform=`translate(${e.clientX-drag.x}px,${e.clientY-drag.y}px) scale(1.12)`;
+      const b=hit(e.clientX,e.clientY);bs.forEach(x=>x.classList.toggle('over',x===b));
+    };
+    fr.onpointerup=fr.onpointercancel=e=>{
+      if(!drag||e.pointerId!==drag.id)return;
+      const b=e.type==='pointerup'?hit(e.clientX,e.clientY):null;drag=null;clearOver();
+      if(b)drop(b);else home();
+    };
+  });
 }
 async function butterfly(stage,c){
   c.dots(1,0);
@@ -429,22 +516,73 @@ function home(greet){
   c.say(greet?"Hi! I'm Pip the bunny. Pick a path! Counting Woods, or Rainbow Garden?":'Pick a path!',true);
   app.querySelectorAll('.card').forEach(b=>b.onclick=()=>{pop(b);trail(b.dataset.k,true)});
 }
-const PTS=[[9,74],[30,36],[51,70],[71,34],[91,62]];
+/* path points in % of the trail box: start, the four stops, then the flag */
+const PTS=[[6,72],[22,38],[40,72],[58,36],[76,62],[93,32]];
+const seg=i=>{const a=PTS[i],b=PTS[i+1],m=(a[0]+b[0])/2;return[a,[m,a[1]],[m,b[1]],b]};
+const segD=i=>{const[a,c1,c2,b]=seg(i);return`M${a} C${c1} ${c2} ${b}`};
+const ROAD=`M${PTS[0]} `+PTS.slice(1).map((_,i)=>{const[,c1,c2,b]=seg(i);return`C${c1} ${c2} ${b}`}).join(' ');
+function segPts(i,n=60){const[a,b,c2,d]=seg(i);return Array.from({length:n},(_,j)=>{const t=j/(n-1),u=1-t,w=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];return[0,1].map(k=>w[0]*a[k]+w[1]*b[k]+w[2]*c2[k]+w[3]*d[k])})}
 function trail(k,arrive){
-  const P=PATHS[k],d=st.done[k],allDone=d.every(Boolean),nx=allDone?4:d.indexOf(0);
+  const P=PATHS[k],d=st.done[k],allDone=d.every(Boolean),nx=allDone?4:d.indexOf(0),at=allDone?5:nx;
   show(`<div class="scr ${P.bg}"><div class="bar"><button class="ico" id="home" aria-label="Home">${I.home}</button><h2>${P.name}</h2><button class="ico" id="snd" aria-label="Say it again">${I.sound}</button></div>
-  <div class="trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="road" vector-effect="non-scaling-stroke" d="M9 74C20 74 19 36 30 36S40 70 51 70S60 34 71 34S82 62 91 62"/><path class="road2" vector-effect="non-scaling-stroke" d="M9 74C20 74 19 36 30 36S40 70 51 70S60 34 71 34S82 62 91 62"/></svg>
-  ${P.stops.map((s,i)=>`<button class="stopb ${d[i]?'done':''} ${i===nx?'next':''}" style="left:${PTS[i][0]}%;top:${PTS[i][1]}%" data-i="${i}" aria-label="${s.name}">${s.icon()}${d[i]?`<span class="badge">${S.star()}</span>`:''}</button>`).join('')}
-  <div class="flag" style="left:${PTS[4][0]}%;top:${PTS[4][1]}%">${S.flag()}</div>
-  <div class="guide" style="left:${PTS[nx][0]}%;top:${PTS[nx][1]}%">${S.bunny(true)}</div></div>
+  <div class="trail" id="trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="road" vector-effect="non-scaling-stroke" d="${ROAD}"/><path class="road2" vector-effect="non-scaling-stroke" d="${ROAD}"/>${allDone?'':`<path class="ahead" vector-effect="non-scaling-stroke" d="${segD(nx)}"/>`}</svg>
+  ${P.stops.map((s,i)=>`<button class="stopb ${d[i]?'done':''} ${i===nx?'next':''}" style="left:${PTS[i+1][0]}%;top:${PTS[i+1][1]}%" data-i="${i}" aria-label="${s.name}">${s.icon()}${d[i]?`<span class="badge">${S.star()}</span>`:''}</button>`).join('')}
+  <div class="flag" style="left:${PTS[5][0]}%;top:${PTS[5][1]}%">${S.flag()}</div>
+  <div class="guide ${allDone?'':'can'}" id="pip" role="button" aria-label="Pip the bunny" style="left:${PTS[at][0]}%;top:${PTS[at][1]}%">${S.bunny(true)}</div></div>
   <button class="go" id="go">${allDone?'Again':'Go'} ${I.arrow}</button></div>`);
-  const c=ctx();
-  const msg=allDone?`You finished ${P.name}! Tap go to play again.`:arrive&&nx===0?`${P.intro} Tap go!`:`Next stop: ${P.stops[nx].name}! Tap go!`;
+  const c=ctx(),tr=$('#trail'),pip=$('#pip'),stops=[...app.querySelectorAll('.stopb')];
+  const msg=allDone?`You finished ${P.name}! Tap go to play again.`:arrive&&nx===0?`${P.intro} Drag Pip down the path to the first stop!`:`Next stop: ${P.stops[nx].name}! Drag Pip down the path!`;
   c.say(msg,true);
   $('#home').onclick=()=>home();
   $('#snd').onclick=()=>speak(lastPrompt);
-  $('#go').onclick=()=>{if(allDone){st.done[k]=[0,0,0,0];save()}runStop(k,allDone?0:nx)};
-  app.querySelectorAll('.stopb').forEach(b=>b.onclick=()=>runStop(k,+b.dataset.i));
+  if(allDone){
+    $('#go').onclick=()=>{st.done[k]=[0,0,0,0];save();runStop(k,0)};
+    stops.forEach(b=>b.onclick=()=>runStop(k,+b.dataset.i));
+    return;
+  }
+  /* drag Pip along the path to the next stop; tapping Pip, the next stop or Go walks Pip there */
+  const sp=segPts(nx),last=sp.length-1;let cur=0,drag=null,walking=false;
+  const px=(p,r)=>[p[0]/100*r.width,p[1]/100*r.height];
+  const place=j=>{cur=j;pip.style.left=sp[j][0]+'%';pip.style.top=sp[j][1]+'%'};
+  const reach=()=>{
+    walking=true;drag=null;place(last);pip.classList.remove('can','held');
+    pop(stops[nx]);sfx.yay();c.wait(500).then(()=>runStop(k,nx));
+  };
+  const walk=()=>{
+    if(walking)return;walking=true;pip.classList.remove('can');pip.classList.add('held');
+    const j0=cur,t0=performance.now(),dur=Math.max(350,(last-j0)*16);
+    const f=now=>{if(!c.live())return;const p=Math.min(1,(now-t0)/dur);place(Math.round(j0+(last-j0)*p));if(p<1)requestAnimationFrame(f);else reach()};
+    requestAnimationFrame(f);
+  };
+  hintLoop(tr,()=>{const r=tr.getBoundingClientRect(),h=pip.offsetHeight;return sp.slice(cur).map(p=>{const q=px(p,r);return[q[0],q[1]-h*.6]})},c,()=>!!drag||walking,1500);
+  pip.onpointerdown=e=>{
+    if(walking||drag)return;e.preventDefault();
+    try{pip.setPointerCapture(e.pointerId)}catch(_){}
+    const r=tr.getBoundingClientRect(),a=px(sp[cur],r);
+    drag={id:e.pointerId,ox:e.clientX-r.left-a[0],oy:e.clientY-r.top-a[1],sx:e.clientX,sy:e.clientY,moved:false};
+    pip.classList.remove('can');pip.classList.add('held');sfx.pop();
+  };
+  pip.onpointermove=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>12)drag.moved=true;
+    const r=tr.getBoundingClientRect(),x=e.clientX-r.left-drag.ox,y=e.clientY-r.top-drag.oy;
+    let best=cur,bd=Infinity;
+    for(let j=Math.max(0,cur-12);j<=Math.min(last,cur+12);j++){const q=px(sp[j],r),dd=(q[0]-x)**2+(q[1]-y)**2;if(dd<bd){bd=dd;best=j}}
+    if(best!==cur){if((best/6|0)>(cur/6|0))sfx.ding(Math.min(4,best/15|0));place(best)}
+    if(cur>=last-3)reach();
+  };
+  pip.onpointerup=pip.onpointercancel=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const tap=!drag.moved&&e.type==='pointerup';drag=null;
+    if(walking)return;
+    if(tap||cur>=last*.75)walk();else{pip.classList.remove('held');pip.classList.add('can')}
+  };
+  $('#go').onclick=walk;
+  stops.forEach((b,i)=>b.onclick=()=>{
+    if(i===nx)walk();
+    else if(d[i])runStop(k,i);
+    else{nudge(b);pop(pip);sfx.boop();c.say(`First, drag Pip to the ${P.stops[nx].name}!`)}
+  });
 }
 async function runStop(k,i){
   const P=PATHS[k],s=P.stops[i];
