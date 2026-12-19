@@ -134,9 +134,12 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .numbtn:active{transform:translateY(6px);box-shadow:0 2px 0 #0002}
 .numbtn.yes{background:var(--sun)}
 
-.bal{width:min(22vw,26vh);transition:transform .2s}
-.bal:active{transform:scale(.94)}
+.bal{width:min(26vw,32vh);padding:1vmin 2vmin;border-radius:40px;animation:sway 3s ease-in-out infinite}
+.bal svg{pointer-events:none}
+.bals{gap:2vw;flex-wrap:nowrap}
+.bl{cursor:pointer}
 .bal.fly{animation:float 1.6s ease-in forwards}
+.bal.no,.bub.no{animation:no .45s}
 
 .bubs{display:grid;grid-template-columns:repeat(3,1fr);gap:3vmin;width:min(80vw,60vh)}
 .bub{animation:bob 3s ease-in-out infinite;transition:transform .2s,opacity .2s}
@@ -205,6 +208,9 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const pick=a=>a[Math.random()*a.length|0];
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+/* the right answer goes in slot `at`; the others fill the rest in random order */
+const placeAt=(right,others,at)=>{const o=shuffle(others);o.splice(at,0,right);return o};
+const rnd=(a,b)=>a+Math.random()*(b-a);
 const plural=(n,w)=>`${W[n]} ${w}${n===1?'':'s'}`;
 
 /* ---------- sprites ---------- */
@@ -326,8 +332,8 @@ function nudge(el){el.classList.remove('no');void el.offsetWidth;el.classList.ad
 function pop(el){el.classList.remove('yes');void el.offsetWidth;el.classList.add('yes')}
 /* wait for a right answer; wrong taps get a hint and the child can tap again */
 function choose(btns,isRight,onWrong){
-  return new Promise(res=>btns.forEach(b=>b.onclick=()=>{
-    if(isRight(b)){btns.forEach(x=>x.onclick=null);pop(b);sfx.ding(2);res(b)}
+  return new Promise(res=>btns.forEach(b=>b.onpointerdown=()=>{
+    if(isRight(b)){btns.forEach(x=>x.onpointerdown=null);pop(b);sfx.ding(2);res(b)}
     else{nudge(b);sfx.boop();onWrong(b)}
   }));
 }
@@ -341,7 +347,7 @@ async function apples(stage,c){
     stage.innerHTML=`<div class="tree-wrap"><div class="tree"><div class="crown"></div><div class="trunk"></div>${shuffle(SPOTS).slice(0,n).map(([x,y])=>`<button class="apple" style="left:${x}%;top:${y}%" aria-label="apple">${S.apple()}</button>`).join('')}</div><div class="side"><div class="bignum" id="num"></div><div class="basket"><div class="in" id="in"></div>${S.basket('#b5703f')}</div></div></div>`;
     c.say(r?'More apples grew! Tap each apple and count.':"Let's count the apples! Tap each apple.",true);
     let k=0;const num=$('#num'),inb=$('#in');
-    await new Promise(res=>stage.querySelectorAll('.apple').forEach(b=>b.onclick=()=>{
+    await new Promise(res=>stage.querySelectorAll('.apple').forEach(b=>b.onpointerdown=()=>{
       if(b.disabled)return;b.disabled=true;k++;b.classList.add('gone');
       inb.insertAdjacentHTML('beforeend',`<span>${S.apple()}</span>`);
       num.textContent=k;pop(num);sfx.ding(k-1);c.say(cap(W[k]));
@@ -352,10 +358,10 @@ async function apples(stage,c){
   }
 }
 async function ducks(stage,c){
-  const rounds=shuffle([1,2,3]);
+  const rounds=shuffle([1,2,3]),slots=shuffle([0,1,2]);
   for(const [r,t] of rounds.entries()){
     c.dots(rounds.length,r);
-    stage.innerHTML=`<div class="row">${shuffle([1,2,3]).map(n=>`<button class="pond" data-n="${n}" aria-label="pond with ${plural(n,'duck')}"><div class="ducks">${S.duck().repeat(n)}</div></button>`).join('')}</div>`;
+    stage.innerHTML=`<div class="row">${placeAt(t,[1,2,3].filter(x=>x!==t),slots[r]).map(n=>`<button class="pond" data-n="${n}" aria-label="pond with ${plural(n,'duck')}"><div class="ducks">${S.duck().repeat(n)}</div></button>`).join('')}</div>`;
     c.say(`Which pond has ${plural(t,'duck')}?`,true,`<b>${t}</b>${S.duck().repeat(t)}`);
     await choose([...stage.querySelectorAll('.pond')],b=>+b.dataset.n===t,b=>c.say(`That pond has ${plural(+b.dataset.n,'duck')}. Find ${W[t]}!`));
     sfx.yay();await c.say(`Yes! ${cap(plural(t,'duck'))}! ${pick(PRAISE)}`);
@@ -368,7 +374,7 @@ async function carrots(stage,c){
     stage.innerHTML=`<div class="bun-wrap"><div class="bunny" id="bun">${S.bunny()}</div><div class="bignum" id="num"></div></div><div class="carrots">${Array(5).fill(`<button class="carrot" aria-label="carrot">${S.carrot()}</button>`).join('')}</div>`;
     c.say(`Bunny is hungry! Give bunny ${plural(t,'carrot')}.`,true,`<b>${t}</b>${S.carrot().repeat(t)}`);
     let k=0;const num=$('#num'),bun=$('#bun');
-    await new Promise(res=>stage.querySelectorAll('.carrot').forEach(b=>b.onclick=()=>{
+    await new Promise(res=>stage.querySelectorAll('.carrot').forEach(b=>b.onpointerdown=()=>{
       if(k>=t||b.disabled)return;b.disabled=true;k++;b.classList.add('eaten');
       num.textContent=k;pop(num);pop(bun);sfx.ding(k-1);c.say(cap(W[k]));
       if(k===t)res();
@@ -378,10 +384,10 @@ async function carrots(stage,c){
   }
 }
 async function howMany(stage,c){
-  const rounds=shuffle([1,2,3,4]).slice(0,3);
+  const rounds=shuffle([1,2,3,4]).slice(0,3),slots=shuffle([0,1,2]);
   for(const [r,t] of rounds.entries()){
     c.dots(rounds.length,r);
-    const opts=shuffle([t,...shuffle([1,2,3,4,5].filter(x=>x!==t)).slice(0,2)]);
+    const opts=placeAt(t,shuffle([1,2,3,4,5].filter(x=>x!==t)).slice(0,2),slots[r]);
     const cols=shuffle(Object.values(COL)).slice(0,t);
     stage.innerHTML=`<div class="balloons" id="bls">${cols.map(cl=>`<div class="bl">${S.balloon(cl)}</div>`).join('')}</div><div class="row">${opts.map(n=>`<button class="numbtn" data-n="${n}" aria-label="${n}"><b>${n}</b><i>${'<s></s>'.repeat(n)}</i></button>`).join('')}</div>`;
     c.say('How many balloons? Count them, then tap the number.',true);
@@ -392,6 +398,7 @@ async function howMany(stage,c){
       for(const [i,b] of bls.entries()){b.classList.add('hi');sfx.ding(i);await c.say(cap(W[i+1]));b.classList.remove('hi')}
       counting=false;
     };
+    bls.forEach(b=>b.onpointerdown=countAlong);
     await choose([...stage.querySelectorAll('.numbtn')],b=>+b.dataset.n===t,countAlong);
     counting=true;$('#bls').classList.add('away');sfx.yay();
     await c.say(`${cap(plural(t,'balloon'))}! ${pick(PRAISE)}`);
@@ -400,11 +407,11 @@ async function howMany(stage,c){
 
 /* ---------- color stops ---------- */
 async function pickBalloon(stage,c){
-  const rounds=shuffle(MAIN).slice(0,3);
+  const rounds=shuffle(MAIN).slice(0,3),slots=shuffle([0,1,2]);
   for(const [r,t] of rounds.entries()){
     c.dots(rounds.length,r);
-    const opts=shuffle([t,...shuffle(MAIN.filter(x=>x!==t)).slice(0,2)]);
-    stage.innerHTML=`<div class="row">${opts.map(o=>`<button class="bal" data-c="${o}" aria-label="${o} balloon">${S.balloon(COL[o])}</button>`).join('')}</div>`;
+    const opts=placeAt(t,shuffle(MAIN.filter(x=>x!==t)).slice(0,2),slots[r]);
+    stage.innerHTML=`<div class="row bals">${opts.map((o,i)=>`<button class="bal" data-c="${o}" aria-label="${o} balloon" style="margin-bottom:${rnd(0,16).toFixed(1)}vh;animation-delay:-${(i*1.1).toFixed(1)}s">${S.balloon(COL[o])}</button>`).join('')}</div>`;
     c.say(`Tap the ${t} balloon!`,true,S.balloon(COL[t]));
     const b=await choose([...stage.querySelectorAll('.bal')],b=>b.dataset.c===t,b=>c.say(`That one is ${b.dataset.c}. Find ${t}!`));
     b.classList.add('fly');sfx.yay();
@@ -420,7 +427,7 @@ async function bubbles(stage,c){
     stage.innerHTML=`<div class="bubs">${list.map((x,i)=>`<button class="bub" data-c="${x}" style="animation-delay:-${(i*.73).toFixed(2)}s" aria-label="${x} bubble">${S.bubble(COL[x])}</button>`).join('')}</div>`;
     c.say(`Pop all the ${t} bubbles!`,true,S.bubble(COL[t]).repeat(3));
     let k=0;
-    await new Promise(res=>stage.querySelectorAll('.bub').forEach(b=>b.onclick=()=>{
+    await new Promise(res=>stage.querySelectorAll('.bub').forEach(b=>b.onpointerdown=()=>{
       if(b.disabled||k>=3)return;
       if(b.dataset.c===t){b.disabled=true;b.classList.add('popped');sfx.pop();k++;if(k<3)c.say(k===1?`Pop! ${cap(t)}!`:'Pop! One more!');else res()}
       else{nudge(b);sfx.boop();c.say(`That bubble is ${b.dataset.c}. Pop the ${t} ones!`)}
@@ -430,10 +437,10 @@ async function bubbles(stage,c){
 }
 const FRUIT=[['apple','red',()=>S.apple()],['banana','yellow',S.banana],['leaf','green',S.leaf],['blueberries','blue',S.berries]];
 async function baskets(stage,c){
-  const rounds=shuffle(FRUIT).slice(0,3);
+  const rounds=shuffle(FRUIT).slice(0,3),slots=shuffle([0,1,2]);
   for(const [r,[name,t,art]] of rounds.entries()){
     c.dots(rounds.length,r);
-    const opts=shuffle([t,...shuffle(MAIN.filter(x=>x!==t)).slice(0,2)]);
+    const opts=placeAt(t,shuffle(MAIN.filter(x=>x!==t)).slice(0,2),slots[r]);
     const the=name==='blueberries'?'the blueberries':`the ${name}`;
     stage.innerHTML=`<div class="fruit" id="fr" role="button" aria-label="${name}, drag me to a basket">${art()}</div><div class="row" id="bks">${opts.map(o=>`<button class="bask" data-c="${o}" aria-label="${o} basket">${S.basket(COL[o])}</button>`).join('')}</div>`;
     c.say(`Drag ${the} into the basket that matches its color!`,true,`${art()}<b>\u{1F449}</b>${S.basket('#c8c8c8')}`);
@@ -453,7 +460,7 @@ function dragToBasket(stage,c,t,the){
   const home=()=>{fr.style.transition='transform .45s cubic-bezier(.3,1.5,.5,1)';fr.style.transform='';setTimeout(()=>{if(!drag&&!finished){fr.classList.remove('held');fr.style.transition=''}},460)};
   return new Promise(res=>{
     const win=b=>{
-      finished=true;clearOver();bs.forEach(x=>x.onclick=null);fr.onpointerdown=fr.onpointermove=fr.onpointerup=fr.onpointercancel=null;
+      finished=true;clearOver();bs.forEach(x=>x.onpointerdown=null);fr.onpointerdown=fr.onpointermove=fr.onpointerup=fr.onpointercancel=null;
       fr.classList.add('held');fr.style.transition='none';
       const cur=fr.style.transform;fr.style.transform='';const a=fr.getBoundingClientRect(),z=b.getBoundingClientRect();fr.style.transform=cur;void fr.offsetWidth;
       const dx=z.left+z.width/2-(a.left+a.width/2),dy=z.top+z.height*.45-(a.top+a.height/2);
@@ -462,7 +469,7 @@ function dragToBasket(stage,c,t,the){
     };
     const miss=b=>{nudge(b);sfx.boop();hint.poke();c.say(`That basket is ${b.dataset.c}. Look at ${the} again!`)};
     const drop=b=>{if(b.dataset.c===t)win(b);else{home();miss(b)}};
-    bs.forEach(b=>b.onclick=()=>{if(!drag&&!finished){if(b.dataset.c===t)win(b);else miss(b)}});
+    bs.forEach(b=>b.onpointerdown=()=>{if(!drag&&!finished){if(b.dataset.c===t)win(b);else miss(b)}});
     fr.onpointerdown=e=>{
       if(finished||drag)return;e.preventDefault();
       try{fr.setPointerCapture(e.pointerId)}catch(_){}
@@ -487,7 +494,7 @@ async function butterfly(stage,c){
   stage.innerHTML=`<div class="bfly" id="bf">${S.butterfly()}</div><div class="pots">${pots.map(p=>`<button class="pot" data-c="${p}" aria-label="${p} paint" style="--c:${COL[p]}"></button>`).join('')}</div>`;
   c.say("Let's paint the butterfly! Tap the colors you like.",true);
   const wings=[...stage.querySelectorAll('.wing')];let k=0;
-  await new Promise(res=>stage.querySelectorAll('.pot').forEach(b=>b.onclick=()=>{
+  await new Promise(res=>stage.querySelectorAll('.pot').forEach(b=>b.onpointerdown=()=>{
     if(k>=4)return;const p=b.dataset.c;wings[k].setAttribute('fill',COL[p]);k++;pop(b);sfx.ding(k);c.say(cap(p)+'!');
     if(k===4)res();
   }));
