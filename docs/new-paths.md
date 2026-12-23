@@ -1,6 +1,6 @@
 # Little Trek: four new paths (build spec)
 
-This is a build spec for four new paths in `index.html`. It is written so the paths can be built without further questions. Build only what is described here. Where something says "later", do not build it now.
+This is the build spec for four paths that are now built in `index.html`. It is written so the paths can be built without further questions. Build only what is described here. Where something says "later", do not build it now.
 
 The four new paths:
 
