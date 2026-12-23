@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Little Trek</title>
-<meta name="claude:search" content="A tablet-friendly learning game for three year olds with six adventure paths: Counting Woods, Rainbow Garden, Shape Mountain, Friendly Farm, Big and Small Meadow and Letter Lake. A friendly guide speaks every instruction and shows it as a picture, so no reading or sound is needed.">
+<meta name="claude:search" content="A tablet-friendly learning game for three year olds with twelve adventure paths: Counting Woods, Rainbow Garden, Shape Mountain, Friendly Farm, Big and Small Meadow, Letter Lake, Bedtime Trail, Feelings Forest, Head to Toe Hill, Vehicle Road, Weather Hill and Helper House. A friendly guide speaks every instruction and shows it as a picture, so no reading or sound is needed.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -307,6 +307,109 @@ svg{display:block;width:100%;height:auto;overflow:visible}
 .pickbox button.on{border-color:var(--pink)}
 .pickbox svg{max-height:100%;pointer-events:none}
 .stage button:active{scale:.94}
+/* ---------- everyday paths ---------- */
+.night{background:radial-gradient(circle at 12% 20%,#fff 0 .3%,transparent .4%),radial-gradient(circle at 34% 34%,#fff 0 .25%,transparent .35%),radial-gradient(circle at 66% 22%,#fff 0 .3%,transparent .4%),radial-gradient(circle at 90% 38%,#fff 0 .3%,transparent .4%),radial-gradient(ellipse 60% 30% at 20% 104%,#4a5aa8 0 99%,transparent 100%),radial-gradient(ellipse 70% 32% at 90% 106%,#5a6ab8 0 99%,transparent 100%),linear-gradient(#3a4a9c,#8d9be0 60%,#6e7dc8 60.2%)}
+.night .bar h2{color:#fff}
+.forest{background:radial-gradient(ellipse 60% 30% at 20% 104%,#5aa469 0 99%,transparent 100%),radial-gradient(ellipse 70% 32% at 90% 106%,#74b97f 0 99%,transparent 100%),linear-gradient(#d5f0ea,#f2fbf3 60%,#a5d6a7 60.2%)}
+.hill{background:radial-gradient(ellipse 90% 50% at 50% 108%,#9ccc65 0 99%,transparent 100%),linear-gradient(#ffe0ec,#fff6ee 60%,#c5e1a5 60.2%)}
+.town{background:radial-gradient(ellipse 60% 30% at 20% 104%,#9ccc65 0 99%,transparent 100%),radial-gradient(ellipse 70% 32% at 90% 106%,#aed581 0 99%,transparent 100%),linear-gradient(#bfe9ff,#fdf3d8 60%,#c5e1a5 60.2%)}
+.weather{background:radial-gradient(ellipse 60% 30% at 20% 104%,#81c784 0 99%,transparent 100%),radial-gradient(ellipse 70% 32% at 90% 106%,#a5d6a7 0 99%,transparent 100%),linear-gradient(#b3d9f2,#e8f4fb 60%,#b9dfb0 60.2%)}
+.room{background:linear-gradient(#fff3d9 0 70%,#fff 70% 71.5%,#d9a86c 71.5%)}
+.card.c-bed{background:#3f51b5}.card.c-feel{background:#00897b}.card.c-body{background:#d81b60}.card.c-road{background:#e64a19}.card.c-weather{background:#0288d1}.card.c-help{background:#a15c00}
+.stopb>svg{max-height:min(8.6vmin,86px)}.friendbtn svg{max-height:7vh}
+.cap .cue svg{max-height:78px}
+.turn{width:clamp(76px,11vh,104px);flex:none;aspect-ratio:1;border-radius:50%;background:var(--pink);box-shadow:0 7px 0 #c23461;display:grid;place-items:center;animation:pulse 1.6s ease-in-out infinite}
+.turn svg{width:52%;pointer-events:none}
+.turn.prev svg{transform:scaleX(-1)}
+.scene{position:relative;display:block}
+.scene svg,.zone,.part svg,.cloth svg,.tile svg{pointer-events:none}
+.zone{pointer-events:auto;position:absolute;border-radius:40%;z-index:3}
+.zone.over,.zone.hint{background:#ffd23f88;box-shadow:0 0 0 6px #ffd23f}
+.part{width:calc(min(19vw,16vh)*var(--z,1));display:grid;place-items:center}
+.part svg{max-height:18vh}
+.slot.ghost svg{filter:grayscale(1) brightness(.75);opacity:.38}
+.slot.ghost{border-radius:24px}
+.slot.ghost.hint svg{opacity:.75}
+.spot{position:absolute;transform:translate(-50%,-50%);transition:opacity .15s;z-index:2}
+.spot.clean{animation:shine .9s ease-out forwards}
+@keyframes shine{30%{scale:1.4}to{scale:.4;opacity:0}}
+.figure{position:relative;height:min(42vh,100vw);aspect-ratio:200/280;display:block}
+.figure.tall{height:min(60vh,110vw)}
+.cloth{width:min(24vw,17vh);display:grid;place-items:center}
+.cloth svg{max-height:17vh}
+.cloth.umbrella{width:min(18vw,14vh)}
+.giggle{animation:giggle .35s ease-in-out 4}
+@keyframes giggle{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.crop{display:block;border-radius:16px;overflow:hidden;background:#ffe0ec}
+.crop svg.cropped{overflow:hidden;width:84px!important}
+.mouth{width:min(78vw,46vh)}
+.brush{width:min(48vw,34vh)}
+.tub{width:min(84vw,52vh);aspect-ratio:300/236}
+.bather{position:absolute;left:30%;top:0;width:40%}
+.tubfront{position:absolute;left:0;bottom:0;width:100%}
+.suds{position:absolute;left:4%;bottom:42%;width:92%}
+.nightrow{display:flex;align-items:flex-end;justify-content:center;gap:3vw;width:100%}
+.bed{width:min(66vw,56vh)}
+.lamp{width:min(18vw,16vh);position:relative;z-index:3}.lamp svg{pointer-events:none}
+.dark{position:absolute;inset:-60vh -10vw;background:#0b1040;opacity:0;transition:opacity 1.2s;pointer-events:none;z-index:2}
+.dark.on{opacity:.62}
+.wish{display:flex;align-items:center;justify-content:center;gap:1vw}
+.sadone{width:min(38vw,32vh);position:relative}.sadone svg{pointer-events:none}
+.bubble{width:min(34vw,28vh);position:relative;margin-bottom:8vh}
+.bubble span{position:absolute;left:34%;top:12%;width:40%}
+.bubble span svg{max-height:16vh}
+.mirror{width:min(60vw,36vh);background:#e3f5fd;border:12px solid #f0b44c;border-radius:50%;padding:1vh 3vh 4vh;aspect-ratio:1;box-shadow:0 10px 0 #0002}
+.try,.move{width:min(20vw,19vh)}
+.move{font-size:min(11vw,10vh);line-height:1;align-items:center}
+.blank{width:min(64vw,38vh);aspect-ratio:1;margin-top:5vh}
+.m-jump{animation:mjump .45s ease-out 2}.m-clap{animation:mclap .22s ease-in-out 4}.m-spin{animation:mspin .9s ease-in-out}.m-wave{animation:giggle .3s ease-in-out 3}
+@keyframes mjump{50%{transform:translateY(-22%)}}@keyframes mclap{50%{transform:scale(1.12,.92)}}@keyframes mspin{to{transform:rotateY(720deg)}}
+.drive,.street,.yard{position:relative;flex:1;width:100%;align-self:stretch;touch-action:none}
+.drive>svg{position:absolute;inset:0;width:100%;height:100%}
+.tar{fill:none;stroke:#546e7a;stroke-width:64;stroke-linecap:round}
+.busb{position:absolute;width:min(30vw,26vh);transform:translate(-50%,-70%);z-index:4;touch-action:none;cursor:grab;padding:6px}
+.busb.can{animation:beep 1.4s ease-in-out infinite}
+.busb.held{animation:none;filter:drop-shadow(0 8px 6px #0004)}
+.busb.yes{animation:beep .5s}
+.busb.away{transition:transform 1.4s ease-in .4s;transform:translate(160%,-70%)}
+@keyframes beep{50%{transform:translate(-50%,-76%) rotate(-2deg)}}
+.rider{position:absolute;width:min(17vw,15vh);transform:translate(-50%,-105%);z-index:3}
+.rider.next{animation:wait 1s ease-in-out infinite}.rider svg,.busb svg{pointer-events:none}
+@keyframes wait{50%{transform:translate(-50%,-120%)}}
+.truck{width:min(74vw,48vh)}
+.chugoff{animation:chug 1.6s ease-in .4s forwards}
+.lane{position:absolute;left:-10vw;right:-10vw;bottom:6%;height:24%;background:repeating-linear-gradient(90deg,#fff 0 60px,transparent 60px 110px) center/100% 8px no-repeat,#546e7a}
+.tlight{position:absolute;left:50%;top:0;width:min(20vw,17vh);transform:translateX(-50%)}.tlight svg,.gocar svg{pointer-events:none}
+.tlight.yes{animation:none}
+.gocar{position:absolute;left:3%;bottom:14%;width:min(34vw,30vh);transition:left 1.5s ease-in-out;z-index:3;padding:10px}
+.veh{width:min(38vw,30vh)}.veh svg{max-height:26vh}
+.parked{position:absolute;left:18%;top:26%;width:64%}
+.pud{position:absolute;width:min(27vw,26vh);transform:translate(-50%,-50%);padding:12px 0;transition:opacity .9s .5s}.pud svg{pointer-events:none}
+.pud.splashed{opacity:0;pointer-events:none}
+.hopper{position:absolute;width:min(20vw,17vh);transform:translate(-50%,-88%);transition:left .38s ease-out,top .38s cubic-bezier(.3,-1,.6,1);z-index:3;pointer-events:none}
+.snowbox{width:min(70vw,42vh);aspect-ratio:1;margin-top:3vh}
+.snowcue{display:flex;flex-direction:column;align-items:center}.cap .cue .snowcue svg{width:20px;margin-bottom:-3px}.cap .cue .snowcue svg:nth-child(2){width:28px}.cap .cue .snowcue svg:nth-child(3){width:38px}
+.wx{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.wx i{position:absolute;top:-8%;font-style:normal;font-size:clamp(20px,3.4vh,34px);animation:fallin 2.4s linear infinite;opacity:.8}
+.wx.snow i{animation-duration:5s}
+@keyframes fallin{to{transform:translateY(100vh)}}
+.skyrow{display:flex;align-items:center;justify-content:center;gap:5vw;position:relative}
+.skyart{width:min(30vw,26vh)}
+.raincloud{width:min(38vw,30vh)}
+.drops{opacity:.35}.raincloud.held .drops{opacity:1;animation:drip .5s linear infinite}
+@keyframes drip{to{transform:translateY(16px)}}
+.beds{flex-wrap:nowrap;gap:2vw}
+.seed{width:min(22vw,24vh)}.seed svg{pointer-events:none}
+.toybox{width:min(64vw,44vh)}
+.binb{width:min(38vw,28vh)}.binb svg,.hung svg{pointer-events:none}
+.line{border-top:8px solid #8d6e63;border-radius:4px;align-items:flex-start;width:min(92vw,110vh)}
+.hung{width:min(26vw,25vh);position:relative;margin-top:-6px}
+.hung.pair svg:last-child{position:absolute;left:26%;top:8%;width:100%}
+.sockie{width:min(28vw,25vh)}
+.mat{width:min(90vw,64vh);aspect-ratio:1.6;background:#80cbc4;border:10px solid #4db6ac;border-radius:36px;box-shadow:0 8px 0 #0002}
+.meal{position:absolute;left:37%;top:28%;width:26%;display:flex;animation:starpop .6s}.meal svg{width:50%}
+.dishy{width:min(64vw,42vh)}
+@media (orientation:portrait){.figure{height:min(38vh,100vw)}}
 </style>
 </head>
 <body>
@@ -413,6 +516,135 @@ Object.assign(S,{
   letterSticker:()=>svg('100 100','<circle cx="50" cy="50" r="46" fill="#1e88e5"/><text x="50" y="62" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="34" fill="#fff">ABC</text>'),
 });
 S.flowerArt=S.flower().replace(/^<svg[^>]*>|<\/svg>$/g,'');
+/* ---------- art for the everyday paths ---------- */
+const view=(x,y,w,h,b,cls='')=>`<svg class="${cls}" viewBox="${x} ${y} ${w} ${h}">${b}</svg>`;
+const inner=s=>s.replace(/^<svg[^>]*>|<\/svg>$/g,'');
+/* place a sprite (whose box starts at 0 0) inside a bigger picture */
+const put=(s,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${inner(s)}</g>`;
+const L=(d,c,w=4)=>P(d,'none',`stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`);
+/* face marks for a head centred near 50,58 */
+const MOOD={
+  plain:eyes(38,62,54,5)+smile(50,69,6),
+  happy:L('M32 55q6-8 12 0M56 55q6-8 12 0','#222')+P('M38 66q12 18 24 0z','#c2185b')+cheeks(29,71,65),
+  sad:eyes(38,62,56,5)+L('M30 46l12-6M70 46l-12-6','#222',3.5)+L('M41 76q9-11 18 0','#222')+P('M68 62q-8 12 0 14 8-2 0-14z','#42a5f5'),
+  sleepy:L('M31 55q7 6 13 0M56 55q7 6 13 0','#222')+E(50,72,5,6,'#8d3b4a')+cheeks(29,71,65)+`<text x="78" y="30" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="#5c6bc0" stroke="#fff" stroke-width="4" paint-order="stroke">z</text><text x="90" y="14" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="#5c6bc0" stroke="#fff" stroke-width="4" paint-order="stroke">z</text>`,
+  silly:E(37,52,10,11,'#fff','stroke="#222" stroke-width="3"')+E(40,54,4,4,'#222')+L('M56 55q6-8 12 0','#222')+L('M36 67q14 9 28 0','#222')+P('M46 70q-1 18 8 18t8-18z','#ff6f91'),
+};
+const nose=(x,y,k=1)=>P(`M${x-5*k} ${y}h${10*k}l${-5*k} ${6*k}z`,'#ff7fa6');
+const FUR='fill="#f4f1ee" stroke="#cfc6bf" stroke-width="3"';
+const HEAD={
+  bunny:`<ellipse cx="34" cy="20" rx="9" ry="22" ${FUR}/><ellipse cx="66" cy="20" rx="9" ry="22" ${FUR}/>`+E(34,21,4,14,'#f8bbd0')+E(66,21,4,14,'#f8bbd0')+`<ellipse cx="50" cy="60" rx="35" ry="33" ${FUR}/>`+nose(50,60),
+  bear:E(24,32,13,13,'#a9713f')+E(76,32,13,13,'#a9713f')+E(50,60,36,33,'#c98f58')+E(50,62,5,3.5,'#3b2a22'),
+  cat:P('M20 52L20 14l26 18zM80 52l0-38-26 18z','#ef9a4a')+E(50,60,36,32,'#f6ae62')+nose(50,60),
+  pig:P('M24 44L20 18l24 12zM76 44l4-26-24 12z','#ff7fa0')+E(50,60,36,33,'#ffb3c6')+E(50,62,8,4.5,'#ff85a5'),
+  round:E(50,58,40,38,'#ffd23f','stroke="#e0a800" stroke-width="4"'),
+};
+/* Pip standing up, in a 200x280 box. Each piece of clothing is a layer, so the loose item and the worn one are the same drawing. */
+const dots=(pts,c,r=4)=>pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+const top=c=>E(56,166,16,24,c,'transform="rotate(25 56 166)"')+E(144,166,16,24,c,'transform="rotate(-25 144 166)"')+P('M62 142Q100 126 138 142L147 204Q100 218 53 204Z',c);
+const legs=c=>P('M55 196Q100 212 145 196L137 250H106L100 226 94 250H63Z',c);
+const feet=(c,rx,ry)=>E(78,263,rx,ry,c)+E(122,263,rx,ry,c);
+const WEAR={
+  shirt:top('#e53935')+P('M57 170Q100 184 143 170L145 184Q100 198 55 184Z','#fff'),
+  pjtop:top('#4dd0b1')+dots([[78,158],[104,152],[126,166],[90,182],[116,192],[70,196]],'#fff'),
+  pjpants:legs('#4dd0b1')+dots([[74,216],[84,238],[120,222],[128,240],[104,212]],'#fff'),
+  socks:'<rect x="65" y="232" width="25" height="28" rx="6" fill="#43a047"/><rect x="110" y="232" width="25" height="28" rx="6" fill="#43a047"/>'+feet('#43a047',23,13)+L('M66 240h23M111 240h23M66 249h23M111 249h23','#fff',4),
+  shoes:feet('#e53935',26,15)+L('M56 271h44M100 271h44','#fff',6)+L('M70 254l14 6M116 254l14 6','#fff',3),
+  mittens:E(38,198,16,17,'#1e88e5')+E(162,198,16,17,'#1e88e5')+L('M27 187h23M150 187h23','#fff',6),
+  scarf:'<rect x="112" y="136" width="19" height="50" rx="6" fill="#d81b60"/>'+E(100,138,42,12,'#ec407a')+L('M114 170h15M114 178h15','#fff',3),
+  nightcap:P('M58 62Q92 0 160 44Q176 66 164 80Q150 58 138 62Z','#4dd0b1')+dots([[88,46],[108,34],[126,48]],'#fff')+E(164,84,10,10,'#fff')+'<rect x="54" y="54" width="92" height="15" rx="7" fill="#fff"/>',
+  hat:P('M62 60Q64 14 100 14T138 60Z','#fb8c00')+E(100,14,11,11,'#fff')+'<rect x="54" y="50" width="92" height="16" rx="8" fill="#ffd23f"/>',
+  sunhat:P('M66 56Q66 16 100 16T134 56Z','#ffe082')+E(100,57,66,13,'#ffca28')+L('M68 47Q100 56 132 47','#e53935',7),
+  umbrella:L('M162 200V22','#6d4c41',6)+P('M72 40Q100-46 162-46T252 40Q237 26 222 40 207 26 192 40 177 26 162 40 147 26 132 40 117 26 102 40 87 26 72 40Z','#e53935')+P('M132 40Q136-20 162-46 188-20 192 40 177 26 162 40 147 26 132 40Z','#ffd23f'),
+};
+/* view box of each loose item */
+const LOOSE={shirt:[34,126,132,90],pjtop:[34,126,132,90],pjpants:[50,190,100,64],socks:[50,226,100,54],shoes:[48,238,104,44],mittens:[14,170,172,54],scarf:[54,120,92,70],nightcap:[48,14,132,84],hat:[48,0,104,70],sunhat:[30,8,140,68],umbrella:[68,-50,188,260]};
+/* loose mittens sit closer together than the worn pair */
+const LOOSEART={mittens:E(50,196,22,24,'#1e88e5')+E(30,192,8,11,'#1e88e5')+E(120,196,22,24,'#1e88e5')+E(142,192,8,11,'#1e88e5')+L('M33 174h34M103 174h34','#fff',9)};
+LOOSE.mittens=[16,164,140,60];
+const LAYERS=['pjpants','socks','shoes'],OVER=['shirt','pjtop','mittens'],TOPS=['scarf','nightcap','hat','sunhat','umbrella'];
+function pipFig(wear=[],mood='plain'){
+  const on=list=>list.filter(k=>wear.includes(k)).map(k=>WEAR[k]).join('');
+  return E(72,38,15,38,'#f4f1ee','stroke="#cfc6bf" stroke-width="3"')+E(128,38,15,38,'#f4f1ee','stroke="#cfc6bf" stroke-width="3"')+E(72,40,7,27,'#f8bbd0')+E(128,40,7,27,'#f8bbd0')
+    +`<rect x="66" y="212" width="23" height="48" ${FUR}/><rect x="111" y="212" width="23" height="48" ${FUR}/>`+`<ellipse cx="78" cy="263" rx="22" ry="12" ${FUR}/><ellipse cx="122" cy="263" rx="22" ry="12" ${FUR}/>`+L('M70 263v7M78 264v8M86 263v7M114 263v7M122 264v8M130 263v7','#cfa9a0',3)
+    +`<ellipse cx="51" cy="174" rx="13" ry="30" ${FUR} transform="rotate(25 51 174)"/><ellipse cx="149" cy="174" rx="13" ry="30" ${FUR} transform="rotate(-25 149 174)"/><ellipse cx="100" cy="180" rx="44" ry="48" ${FUR}/>`+E(100,186,27,32,'#fff')
+    +on(LAYERS)+on(OVER)+`<circle cx="100" cy="92" r="47" ${FUR}/>`+`<g transform="translate(35 20) scale(1.3)">${MOOD[mood]}${nose(50,60)}</g>`+on(TOPS);
+}
+const SOCK=[['red','stripes'],['blue','dots'],['green','stripes'],['purple','dots'],['orange','plain'],['yellow','zigzag']];
+const rays=n=>Array.from({length:n},(_,i)=>`<path d="M50 6v14" stroke="#fb8c00" stroke-width="8" stroke-linecap="round" transform="rotate(${i*360/n} 50 50)"/>`).join('');
+const CLOUD='<circle cx="42" cy="48" r="26"/><circle cx="76" cy="34" r="32"/><circle cx="114" cy="46" r="26"/><rect x="22" y="44" width="112" height="32" rx="16"/>';
+Object.assign(S,{
+  pip:(wear,mood)=>view(0,0,200,280,pipFig(wear,mood)),
+  loose:k=>view(...LOOSE[k],LOOSEART[k]||WEAR[k]),
+  mood:(m,k='round')=>svg('100 100',HEAD[k]+MOOD[m]),
+  /* bedtime */
+  toothbrush:()=>svg('200 60','<rect x="50" y="26" width="146" height="18" rx="9" fill="#1e88e5"/><rect x="4" y="26" width="60" height="16" rx="7" fill="#64b5f6"/><rect x="8" y="6" width="48" height="22" rx="4" fill="#fff" stroke="#b0bec5" stroke-width="3"/>'+P('M12 6q8-10 16-2 8-8 14 0 8-2 8 6H12z','#7ce0d3')),
+  bigMouth:()=>svg('200 180',E(52,16,18,44,'#f4f1ee','stroke="#cfc6bf" stroke-width="3"')+E(148,16,18,44,'#f4f1ee','stroke="#cfc6bf" stroke-width="3"')+E(52,18,8,32,'#f8bbd0')+E(148,18,8,32,'#f8bbd0')+`<ellipse cx="100" cy="102" rx="96" ry="78" ${FUR}/>`+eyes(66,134,58,8)+nose(100,70,1.6)+cheeks(26,174,92)+'<rect x="36" y="88" width="128" height="76" rx="36" fill="#7b1f35"/>'+E(100,146,34,14,'#ff6f91')+[0,1,2,3].map(i=>`<rect x="${49+i*26}" y="90" width="24" height="26" rx="6" fill="#fff" stroke="#cfd8dc" stroke-width="2"/><rect x="${49+i*26}" y="139" width="24" height="22" rx="6" fill="#fff" stroke="#cfd8dc" stroke-width="2"/>`).join('')),
+  dirt:(c='#8d5a3b')=>svg('100 100',P('M50 8q12 14 26 8 18 4 12 22 14 14 0 26-2 20-22 18-14 16-28 2-22 4-24-16-14-14 0-28-4-22 16-22 10-14 20-10z',c)+E(40,44,8,6,'#fff','opacity=".3"')),
+  sparkle:()=>svg('100 100',P('M50 4q6 40 46 46-40 6-46 46-6-40-46-46 40-6 46-46z','#fff','stroke="#ffd23f" stroke-width="5"')),
+  sponge:()=>svg('100 80','<rect x="4" y="16" width="92" height="56" rx="16" fill="#ffd23f" stroke="#e0a800" stroke-width="4"/>'+dots([[26,34],[48,50],[70,32],[80,56],[28,58]],'#e0a800',5)+dots([[22,14],[42,8],[62,13],[80,10]],'#fff',10)),
+  soap:()=>svg('100 80','<rect x="8" y="22" width="84" height="48" rx="22" fill="#f48fb1" stroke="#d81b60" stroke-width="4"/>'+E(50,42,24,9,'#fff','opacity=".5"')+dots([[24,16],[44,8],[66,14]],'#e1f5fe',9)),
+  book:()=>svg('100 90','<rect x="12" y="6" width="76" height="78" rx="6" fill="#8e44ad"/><rect x="20" y="6" width="68" height="70" rx="4" fill="#fff"/><rect x="20" y="4" width="68" height="70" rx="6" fill="#ab6bc9"/>'+put(S.star(),34,18,.4)),
+  tub:()=>svg('300 130',`<path d="M10 30h280q0 88-60 88H70q-60 0-60-88z" fill="#fff" stroke="#b0bec5" stroke-width="5"/><rect x="2" y="16" width="296" height="22" rx="11" fill="#e3f2fd" stroke="#b0bec5" stroke-width="5"/><path d="M76 118l-8 12M224 118l8 12" stroke="#b0bec5" stroke-width="10" stroke-linecap="round"/>`),
+  suds:()=>svg('300 50',[[30,30,20],[62,22,22],[100,30,20],[136,20,24],[176,28,21],[212,20,23],[246,28,20],[274,32,16]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#b3e5fc" stroke-width="3"/>`).join('')),
+  teddy:()=>svg('100 110',E(26,18,12,12,'#a9713f')+E(74,18,12,12,'#a9713f')+E(50,80,28,26,'#bd844f')+E(20,72,11,16,'#a9713f','transform="rotate(30 20 72)"')+E(80,72,11,16,'#a9713f','transform="rotate(-30 80 72)"')+E(32,102,13,9,'#a9713f')+E(68,102,13,9,'#a9713f')+E(50,82,16,15,'#e3b98a')+E(50,38,30,27,'#bd844f')+eyes(40,60,34)+E(50,46,13,9,'#f0d2a8')+E(50,42,5,3.5,'#3b2a22')+smile(50,48,5)+P('M36 62l14 6-14 8zM64 62l-14 6 14 8z','#e53935')),
+  blanket:()=>svg('160 100','<rect x="4" y="6" width="152" height="88" rx="14" fill="#ec407a"/><rect x="4" y="6" width="152" height="20" rx="10" fill="#fff"/>'+[[34,50],[80,46],[126,52],[56,76],[104,76]].map(([x,y])=>put(S.star(),x-11,y-11,.22)).join('')),
+  bed:({teddy,blanket,mood})=>svg('300 190','<rect x="6" y="20" width="22" height="164" rx="8" fill="#8d5a3b"/><rect x="274" y="76" width="20" height="108" rx="8" fill="#8d5a3b"/><rect x="16" y="112" width="268" height="50" rx="10" fill="#fff" stroke="#cfd8dc" stroke-width="3"/><rect x="16" y="150" width="268" height="18" fill="#a9743a"/><rect x="32" y="80" width="82" height="40" rx="18" fill="#e3f2fd" stroke="#b0c4d4" stroke-width="3"/>'+`<ellipse cx="180" cy="110" rx="74" ry="20" ${FUR}/><ellipse cx="258" cy="104" rx="12" ry="20" ${FUR}/>`+put(S.mood(mood,'bunny'),34,26,.92)+(teddy?put(S.teddy(),116,50,.62):'')+(blanket?'<path d="M118 108q70-34 148-14 14 6 14 24v40H118z" fill="#ec407a"/><path d="M118 106q70-34 148-14l4 16q-76-20-152 14z" fill="#fff"/>'+[[150,136],[196,126],[240,136]].map(([x,y])=>put(S.star(),x-11,y-11,.22)).join(''):'')),
+  lamp:on=>svg('100 130',(on?E(50,48,48,46,'#fff59d','opacity=".7"'):'')+P('M30 14h40l18 48H12z',on?'#ffd23f':'#90a4ae')+L('M50 62v48','#6d4c41',8)+E(50,116,28,9,'#6d4c41')),
+  moon:()=>svg('100 100',P('M62 8a44 44 0 1 0 30 60A36 36 0 0 1 62 8z','#ffe082')),
+  /* feelings */
+  balloonRed:()=>S.balloon(COL.red),
+  bandage:()=>svg('100 100','<g transform="rotate(-35 50 50)"><rect x="4" y="32" width="92" height="36" rx="18" fill="#f0b98a" stroke="#c98a58" stroke-width="3"/><rect x="34" y="32" width="32" height="36" fill="#fbe0c8"/>'+dots([[42,42],[50,50],[58,42],[42,58],[58,58]],'#c98a58',2.6)+'</g>'),
+  thought:()=>svg('160 130',`<g fill="#fff" stroke="#b0bec5" stroke-width="4"><ellipse cx="86" cy="54" rx="70" ry="50"/><circle cx="34" cy="106" r="10"/><circle cx="16" cy="124" r="6"/></g>`),
+  /* vehicles */
+  bus:(who=[])=>svg('220 120','<rect x="6" y="10" width="206" height="86" rx="20" fill="#ffca28" stroke="#c98f00" stroke-width="4"/>'+[0,1,2].map(i=>`<rect x="${20+i*48}" y="22" width="42" height="38" rx="8" fill="#bbdefb"/>`+(who[i]?`<g transform="translate(${22+i*48} 22) scale(.38)">${BEAST[who[i]]()}</g>`:'')).join('')+'<rect x="166" y="22" width="38" height="38" rx="8" fill="#e3f2fd"/><path d="M8 72h202" stroke="#37474f" stroke-width="6"/>'+E(204,82,6,6,'#fff')+wheel(54,98)+wheel(168,98)),
+  car:(c='#e53935')=>svg('200 110',P('M42 50Q56 12 84 12h32q26 0 42 38z',c)+P('M56 48q10-26 28-26h12v26zM104 22h12q16 0 26 26h-38z','#bbdefb')+`<rect x="8" y="46" width="184" height="42" rx="20" fill="${c}"/>`+E(184,62,7,7,'#ffe082')+wheel(52,88)+wheel(150,88)),
+  dumptruck:n=>svg('240 140',P('M8 40h142l-14 60H22z','#fb8c00','stroke="#c96a00" stroke-width="5" stroke-linejoin="round"')+[[50,34],[82,28],[112,34]].slice(0,n).map(([x,y])=>put(S.rock(),x-24,y-26,.5)).join('')+(n?P('M8 40h142l-14 60H22z','#fb8c00','stroke="#c96a00" stroke-width="5" stroke-linejoin="round"'):'')+'<rect x="154" y="34" width="72" height="72" rx="12" fill="#ffca28"/><rect x="176" y="44" width="42" height="28" rx="6" fill="#bbdefb"/><rect x="14" y="98" width="214" height="12" rx="6" fill="#37474f"/>'+wheel(56,114,22)+wheel(182,114,22)),
+  rock:()=>svg('100 90',P('M14 70L22 34 48 12 78 22 92 56 80 80 30 84z','#90a4ae','stroke="#607d8b" stroke-width="5" stroke-linejoin="round"')+P('M30 40l18-16 16 6-20 14z','#cfd8dc')),
+  plane:()=>svg('200 120',P('M20 24l24 30H20z','#1e88e5')+E(104,62,88,24,'#fff','stroke="#b0bec5" stroke-width="4"')+P('M80 62h52l-44 48H66z','#1e88e5')+dots([[78,54],[100,53],[122,54]],'#64b5f6',7)+P('M156 44q22 6 28 16h-32z','#bbdefb')),
+  toyboat:()=>svg('140 120','<path d="M66 8v66" stroke="#6d4c41" stroke-width="6"/>'+P('M72 10l44 56H72z','#fff','stroke="#cfd8dc" stroke-width="3"')+P('M60 22v44H26z','#ffd23f')+P('M10 74h120l-22 36H32z','#e53935')),
+  light:on=>svg('100 220','<rect x="44" y="180" width="12" height="40" fill="#546e7a"/><rect x="10" y="4" width="80" height="180" rx="26" fill="#37474f"/>'+[['red',38,'#ff3b30'],['',94,'#ffca28'],['green',150,'#2ecc71']].map(([k,y,f])=>`<circle cx="50" cy="${y}" r="24" fill="${k&&k===on?f:'#1c262b'}"/>`+(k===on?`<circle cx="50" cy="${y}" r="29" fill="none" stroke="${f}" stroke-width="4" opacity=".6"/>`:'')).join('')),
+  placeSky:()=>svg('100 100','<rect width="100" height="100" rx="16" fill="#81d4fa"/><g fill="#fff"><circle cx="30" cy="40" r="12"/><circle cx="46" cy="34" r="15"/><circle cx="60" cy="42" r="11"/><circle cx="66" cy="74" r="9"/><circle cx="78" cy="70" r="11"/></g>'),
+  placeWater:()=>svg('100 100','<rect width="100" height="100" rx="16" fill="#1e88e5"/>'+[28,52,76].map(y=>L(`M10 ${y}q10-12 20 0t20 0 20 0 20 0`,'#bbdefb',6)).join('')),
+  placeRoad:()=>svg('100 100','<rect width="100" height="100" rx="16" fill="#8bc34a"/><path d="M34 0h32l24 100H10z" fill="#546e7a"/><path d="M50 8v14M50 38v18M50 72v22" stroke="#fff" stroke-width="7"/>'),
+  placeTracks:()=>svg('100 100','<rect width="100" height="100" rx="16" fill="#d7ccc8"/>'+L('M30 14h40M26 34h48M22 56h56M16 80h68','#8d5a3b',9)+L('M40 4L28 96M60 4l12 92','#546e7a',6)),
+  /* weather */
+  puddle:()=>svg('160 80',E(80,42,76,34,'#4fb3ea')+E(70,36,48,17,'#a7defa')+L('M96 54q12-6 24 0','#fff',4)),
+  splash:()=>svg('160 100',[[20,60,-40],[46,30,-20],[80,16,0],[114,30,20],[140,60,40]].map(([x,y,a])=>P('M0-16q-13 18 0 26 13-8 0-26z','#4fb3ea',`transform="translate(${x} ${y}) rotate(${a}) scale(1.3)"`)).join('')),
+  cloud:(rain,c='#fff')=>svg('150 130',`<g fill="${c}">${CLOUD}</g>`+(rain?`<g class="drops">${[[40,92],[66,104],[92,92],[116,106]].map(([x,y])=>P('M0-12q-9 13 0 19 9-6 0-19z','#1e88e5',`transform="translate(${x} ${y})"`)).join('')}</g>`:'')),
+  sunny:()=>svg('100 100',rays(8)+E(50,50,27,27,'#ffd23f')+eyes(41,59,46)+smile(50,56)),
+  flake:()=>svg('100 100',[0,60,120].map(a=>`<path d="M50 8v84M38 18l12 12 12-12M38 82l12-12 12 12" stroke="#4fc3f7" stroke-width="7" fill="none" stroke-linecap="round" transform="rotate(${a} 50 50)"/>`).join('')),
+  snowball:()=>svg('100 100','<circle cx="50" cy="50" r="46" fill="#fff" stroke="#b3d4e6" stroke-width="4"/>'+E(36,34,12,8,'#e1f1f9')),
+  snowface:()=>svg('100 100','<circle cx="50" cy="50" r="46" fill="#fff" stroke="#b3d4e6" stroke-width="4"/>'+eyes(34,66,38,6)+dots([[30,64],[40,71],[50,73],[60,71],[70,64]],'#37474f',3.5)),
+  carrotNose:()=>svg('100 50',P('M6 14Q0 25 6 36 40 42 96 26 40 8 6 14z','#fb8c00','stroke="#d66a00" stroke-width="3"')+L('M26 16v8M46 34v-8','#d66a00',3)),
+  sprout:()=>svg('100 100',P('M10 100q0-24 40-24t40 24z','#8d5a3b')+L('M50 78V50','#43a047',6)+P('M50 56Q28 58 24 36q24-2 26 20zM50 56q22 2 26-20-24-2-26 20z','#66bb6a')),
+  bloom:c=>svg('100 100',P('M10 100q0-14 40-14t40 14z','#8d5a3b')+L('M50 88V40','#43a047',7)+P('M50 78q-20 0-26-16 20-2 26 16z','#66bb6a')+[0,60,120,180,240,300].map(a=>E(50,15,12,17,c,`transform="rotate(${a} 50 34)"`)).join('')+E(50,34,12,12,'#ffd23f')),
+  /* helper house */
+  toybox:()=>svg('220 130','<rect x="8" y="34" width="204" height="92" rx="14" fill="#1e88e5"/><rect x="0" y="24" width="220" height="24" rx="10" fill="#1565c0"/>'+put(S.star(),82,56,.56)),
+  bin:(art,c)=>svg('140 130',P('M6 26h128l-12 100H18z',c)+`<rect x="0" y="16" width="140" height="18" rx="9" fill="${c}"/><rect x="0" y="16" width="140" height="18" rx="9" fill="#0002"/>`+E(70,80,38,36,'#fff')+put(art,43,52,.54)),
+  toyblock:()=>svg('100 100','<rect x="8" y="8" width="84" height="84" rx="12" fill="#43a047" stroke="#2e7d32" stroke-width="5"/>'+put(S.star(),22,22,.56)),
+  sock:(col,pat)=>{const d='M30 6h36v46q0 8 10 14l12 8q10 10-2 20-10 6-24-2L38 78q-8-6-8-16z',c=COL[col],id=`sk-${col}-${pat}`;
+    const m={stripes:L('M20 26h60M20 42h60M30 60h70M40 78h60','#fff',7),dots:dots([[40,28],[56,38],[42,50],[56,60],[72,74],[52,76],[84,86]],'#fff',5),zigzag:L('M24 34l10-8 10 8 10-8 10 8 10-8M24 54l10-8 10 8 10-8 10 8 10-8M44 76l10-8 10 8 10-8 10 8','#e53935',5),plain:''}[pat];
+    return svg('100 100',`<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${c}"/><g clip-path="url(#${id})">${m}</g><path d="${d}" fill="none" stroke="#0004" stroke-width="4"/><rect x="27" y="4" width="42" height="13" rx="6" fill="#fff" stroke="#0003" stroke-width="3"/>`)},
+  dish:()=>svg('100 100','<circle cx="50" cy="50" r="46" fill="#fff" stroke="#64b5f6" stroke-width="6"/><circle cx="50" cy="50" r="28" fill="#eef5fa" stroke="#d3e2ec" stroke-width="3"/>'),
+  cup:()=>svg('100 100',L('M70 38q24 0 20 20t-24 14','#e53935',9)+P('M16 20h58l-6 66q-1 8-9 8H31q-8 0-9-8z','#e53935')+E(45,20,29,8,'#ffab91')),
+  spoon:()=>view(-45,0,140,140,E(25,28,19,26,'#b0bec5','stroke="#78909c" stroke-width="4"')+L('M25 56v76','#b0bec5',10)+E(20,24,6,11,'#eceff1')),
+  fork:()=>view(-45,0,140,140,L('M10 8v30M25 8v30M40 8v30','#90a4ae',7)+P('M6 34h38q0 24-19 26Q6 58 6 34z','#90a4ae')+L('M25 58v74','#90a4ae',10)),
+  /* home cards and stickers */
+  bedScene:()=>svg('300 160','<rect x="0" y="0" width="300" height="160" rx="22" fill="#283593"/>'+put(S.moon(),226,12,.5)+[[24,18],[70,34],[128,14],[184,30]].map(([x,y])=>put(S.star(),x,y,.18)).join('')+put(S.bed({teddy:1,blanket:1,mood:'sleepy'}),42,24,.72)),
+  feelScene:()=>svg('300 160',[[30,.9],[270,1]].map(([x,s])=>`<g transform="translate(${x} 156) scale(${s})"><rect x="-8" y="-40" width="16" height="40" fill="#6d4c41"/><circle cy="-76" r="46" fill="#81c784"/></g>`).join('')+put(S.mood('happy','bear'),46,56,1)+put(S.mood('silly','cat'),154,56,1)+put(S.mood('sad','bunny'),104,14,.9)),
+  bodyScene:()=>svg('300 160',P('M0 160Q150 20 300 160z','#9ccc65')+put(S.pip(['shirt','hat','shoes'],'happy'),100,2,.52)+put(S.loose('mittens'),28,-30,.55)+put(S.loose('socks'),190,-46,.7)),
+  roadScene:()=>svg('300 160','<rect x="0" y="108" width="300" height="50" rx="10" fill="#546e7a"/><path d="M14 134h272" stroke="#fff" stroke-width="6" stroke-dasharray="26 18"/>'+put(S.bus(['cat','pig','dog']),14,26,.84)+put(S.light('green'),226,8,.56)),
+  weatherScene:()=>svg('300 160',P('M0 160Q80 96 160 140T300 120V160z','#fff')+put(S.sunny(),6,2,.7)+put(S.cloud(1),84,0,.8)+put(S.snowball(),216,82,.72)+put(S.snowface(),228,40,.5)+put(S.loose('hat'),217,12,.36)+put(S.pip(['umbrella'],'happy'),116,56,.36)),
+  helpScene:()=>svg('300 160',P('M40 72L150 6l110 66z','#c62828')+'<rect x="60" y="70" width="180" height="84" fill="#fff3e0"/>'+put(S.toybox(),108,96,.42)+put(S.teddy(),72,92,.54)+put(S.ball(),206,122,.3)+put(S.sock('blue','dots'),118,28,.42)+put(S.sock('blue','dots'),144,28,.42)),
+  bedSticker:()=>svg('100 100','<circle cx="50" cy="50" r="46" fill="#3f51b5"/>'+put(S.moon(),22,20,.58)+put(S.star(),58,22,.24)+put(S.star(),64,52,.16)),
+  feelSticker:()=>svg('100 100','<circle cx="50" cy="50" r="46" fill="#00897b"/>'+put(S.mood('happy'),17,16,.66)),
+  bodySticker:()=>svg('100 100','<circle cx="50" cy="50" r="46" fill="#d81b60"/>'+put(S.mood('happy','bunny'),17,15,.66)),
+  roadSticker:()=>svg('100 100','<circle cx="50" cy="50" r="46" fill="#e64a19"/>'+put(S.car('#ffd23f'),14,30,.36)),
+  weatherSticker:()=>svg('100 100','<circle cx="50" cy="50" r="46" fill="#0288d1"/>'+put(S.sunny(),12,10,.56)+put(S.cloud(1),36,40,.36)),
+  helpSticker:()=>svg('100 100','<circle cx="50" cy="50" r="46" fill="#a15c00"/>'+put(S.teddy(),24,18,.52)),
+});
+function wheel(x,y,r=17){return`<circle cx="${x}" cy="${y}" r="${r}" fill="#263238"/><circle cx="${x}" cy="${y}" r="${r*.45}" fill="#cfd8dc"/>`}
 const I={
 home:`<svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="#ff5c8a"/></svg>`,
 back:`<svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" stroke="#ff5c8a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -987,6 +1219,380 @@ async function trace(stage,c){
   }
 }
 
+/* ---------- shared pieces for the everyday paths ---------- */
+/* rub a tool over every spot. The tool jumps to wherever the finger lands, so small hands never have to aim for it. */
+function scrub(stage,c,o){
+  return new Promise(res=>{
+    const tool=o.tool,tip=o.tip||[.5,.5],left=new Map(o.spots.map(s=>[s,3]));let down=null,base,px,py;
+    const near=o.near||((r,x,y)=>Math.hypot(x-r.left-r.width/2,y-r.top-r.height/2)<Math.max(52,r.width*.75));
+    const mid=el=>{const a=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return[a.left+a.width/2-s.left,a.top+a.height/2-s.top]};
+    const hint=hintLoop(stage,()=>{const s=left.keys().next().value;return s?[mid(tool),mid(s),mid(tool),mid(s)]:[]},c,()=>down!==null||!left.size);
+    const rub=(x,y,amount)=>{
+      tool.style.transform=`translate(${x-base.left-base.width*tip[0]}px,${y-base.top-base.height*tip[1]}px)`;
+      for(const [s,n] of [...left]){
+        if(!near(s.getBoundingClientRect(),x,y))continue;
+        if(n>amount){left.set(s,n-amount);if(!o.keep)s.style.opacity=.4+.6*(n-amount)/3;continue}
+        left.delete(s);s.style.opacity='';sfx.pop();
+        if(o.keep)o.keep(s);else{s.innerHTML=S.sparkle();s.classList.add('clean')}
+        if(!left.size){stage.onpointerdown=stage.onpointermove=stage.onpointerup=stage.onpointercancel=null;tool.classList.remove('held');res()}
+        else o.each&&o.each(left.size);
+      }
+    };
+    stage.onpointerdown=e=>{
+      if(down!==null)return;e.preventDefault();down=e.pointerId;try{stage.setPointerCapture(down)}catch(_){}
+      const t=tool.style.transform;tool.style.transform='';base=tool.getBoundingClientRect();tool.style.transform=t;
+      tool.classList.add('held');px=e.clientX;py=e.clientY;rub(px,py,1);
+    };
+    stage.onpointermove=e=>{if(e.pointerId!==down)return;const d=Math.hypot(e.clientX-px,e.clientY-py);px=e.clientX;py=e.clientY;rub(px,py,d/45)};
+    stage.onpointerup=stage.onpointercancel=e=>{if(e.pointerId!==down)return;down=null;tool.classList.remove('held');hint.poke()};
+  });
+}
+/* free play: every button does something fun, and the round ends once each one has been tried */
+function tryAll(btns,act){
+  const todo=new Set(btns);
+  return new Promise(res=>btns.forEach(b=>b.onpointerdown=()=>{
+    pop(b);todo.delete(b);act(b);btns.forEach(x=>x.classList.remove('hint'));
+    if(todo.size)todo.values().next().value.classList.add('hint');else{btns.forEach(x=>x.onpointerdown=null);res()}
+  }));
+}
+const spot=(html,x,y,w,cls='')=>`<div class="spot ${cls}" style="left:${x}%;top:${y}%;width:${w}%">${html}</div>`;
+/* touchable places on Pip, in % of the 200x280 picture: left, top, width, height */
+const ZONES={ears:[[25,0,50,18]],head:[[20,0,60,34]],nose:[[34,30,32,16]],neck:[[24,42,52,16]],tummy:[[27,50,46,24]],hands:[[4,58,24,22],[72,58,24,22]],legs:[[26,72,48,18]],feet:[[20,84,60,16]]};
+const zones=list=>list.flatMap(p=>ZONES[p].map(([x,y,w,h])=>`<button class="zone" data-p="${p}" aria-label="${p}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></button>`)).join('');
+/* drag clothes onto Pip. things: [clothes, body place]; worn is kept up to date so later rounds build on it */
+async function dress(stage,c,{things,worn,mood,say,cue,miss}){
+  stage.innerHTML=`<div class="figure"><div id="fig">${S.pip(worn,mood)}</div>${zones(things.map(t=>t[1]))}</div><div class="row mid">${shuffle(things).map(([k,p])=>item('cloth '+k,S.loose(k),`data-k="${k}" data-p="${p}" aria-label="${k}"`)).join('')}</div>`;
+  c.say(say,true,cue);
+  await dragGame(stage,c,{need:things.length,items:all(stage,'.cloth'),targets:all(stage,'.zone'),ok:(i,z)=>i.dataset.p===z.dataset.p,miss,scale:()=>.8,
+    placed:(i,_,left)=>{worn.push(i.dataset.k);$('#fig').innerHTML=S.pip(worn,left?mood:'happy');if(left)c.say(pick(PRAISE))}});
+}
+/* fill see-through outlines with the matching loose pieces. parts: [name, art, left%, top%, width%, size of the loose piece] */
+async function fillIn(stage,c,box,parts,miss){
+  box.insertAdjacentHTML('beforeend',parts.map(([k,art,x,y,w])=>`<button class="slot ghost" data-k="${k}" aria-label="${k} spot" style="left:${x}%;top:${y}%;width:${w}%">${art}</button>`).join(''));
+  stage.insertAdjacentHTML('beforeend',`<div class="row mid pieces">${shuffle(parts).map(([k,art,,,,z=1])=>item('part',art,`data-k="${k}" aria-label="${k}" style="--z:${z}"`)).join('')}</div>`);
+  await dragGame(stage,c,{need:parts.length,items:all(stage,'.part'),targets:all(stage,'.ghost'),ok:(i,s)=>i.dataset.k===s.dataset.k,miss,scale:(e,t,a,z)=>z.width/a.width,
+    placed:(i,s,left)=>{s.classList.remove('ghost');if(left)c.say(cap(i.dataset.k)+'!')}});
+  const row=stage.querySelector('.pieces');if(row)row.remove();
+}
+
+/* ---------- Bedtime Trail ---------- */
+async function teeth(stage,c){
+  const rows=[[[30,58],[50,57],[70,58]],[[30,83],[50,84],[70,83]]];
+  for(const [r,pts] of rows.entries()){
+    c.dots(2,r);
+    stage.innerHTML=`<div class="scene mouth">${S.bigMouth()}${pts.map(([x,y])=>spot(S.dirt('#c0a020'),x,y,13)).join('')}</div>${item('brush',S.toothbrush(),'aria-label="toothbrush"')}`;
+    c.say(r?'Now the bottom teeth! Brush, brush, brush!':"Let's brush Pip's teeth! Rub the toothbrush on the top teeth.",true,S.toothbrush()+S.dirt('#c0a020'));
+    await scrub(stage,c,{tool:stage.querySelector('.brush'),tip:[.16,.25],spots:all(stage,'.spot'),each:()=>c.say('Brush, brush!')});
+    await praise(c,r?'All clean and shiny!':'So sparkly!');
+  }
+}
+async function bath(stage,c){
+  c.dots(2,0);
+  const tub=mud=>`<button class="scene tub" aria-label="bathtub"><div class="bather">${S.mood('happy','bunny')}</div><div class="tubfront">${S.tub()}</div><div class="suds">${S.suds()}</div>${mud}</button>`;
+  const odd=pick([['book',S.book()],['shoes',S.loose('shoes')]]);
+  const toys=[['duck',S.duck()],['soap',S.soap()],['boat',S.toyboat()],odd];
+  stage.innerHTML=`${tub('')}<div class="row mid">${shuffle(toys).map(([k,a])=>item('part',a,`data-k="${k}" aria-label="${k}"`)).join('')}</div>`;
+  c.say('Bath time! Put the duck, the soap and the boat in the tub.',true,S.duck()+S.soap()+S.toyboat());
+  await dragGame(stage,c,{need:3,items:all(stage,'.part'),targets:all(stage,'.tub'),ok:i=>i.dataset.k!==odd[0],
+    miss:i=>c.say(`Silly! The ${i.dataset.k} can't get wet!`),placed:(_,t,left)=>{sfx.pop();if(left)c.say('Splash!')}});
+  await praise(c,'Splish splash!');
+  c.dots(2,1);
+  stage.innerHTML=`${tub([[39,25],[52,14],[62,31],[48,37]].map(([x,y])=>spot(S.dirt(),x,y,9)).join(''))}${item('part',S.sponge(),'aria-label="sponge"')}`;
+  c.say('Pip is muddy! Rub the mud with the sponge.',true,S.sponge()+S.dirt());
+  await scrub(stage,c,{tool:stage.querySelector('.part'),spots:all(stage,'.spot'),each:()=>c.say('Scrub, scrub!')});
+  await praise(c,'Pip is all clean!');
+}
+async function pajamas(stage,c){
+  c.dots(1,0);
+  const worn=[];
+  await dress(stage,c,{worn,mood:'sleepy',things:[['pjtop','tummy'],['pjpants','legs'],['nightcap','head']],say:"Let's put on Pip's pajamas! Drag them onto Pip.",
+    cue:S.pip(['pjtop','pjpants','nightcap'],'happy'),miss:(i)=>c.say(({pjtop:'The shirt goes on the tummy!',pjpants:'The pants go on the legs!',nightcap:'The hat goes on the head!'})[i.dataset.k])});
+  pop(stage.querySelector('.figure'));c.dots(1,1);await praise(c,'So cozy!');
+}
+async function tuck(stage,c){
+  const s={mood:'sleepy'};
+  stage.innerHTML=`<div class="dark" id="dk"></div><div class="nightrow"><button class="scene bed" id="bd" aria-label="bed">${S.bed(s)}</button><button class="lamp" id="lm" aria-label="lamp">${S.lamp(true)}</button></div><div class="row mid" id="tk"></div>`;
+  const steps=[['teddy',['teddy','car'],'Pip wants teddy! Drag teddy to the bed.',{teddy:S.teddy(),car:S.car()},'A car is for playing. Pip wants teddy!'],
+    ['blanket',['blanket'],'Now cover Pip with the blanket.',{blanket:S.blanket()},'']];
+  for(const [r,[want,list,say,art,oops]] of steps.entries()){
+    c.dots(3,r);
+    $('#tk').innerHTML=shuffle(list).map(k=>item('part',art[k],`data-k="${k}" aria-label="${k}"`)).join('');
+    c.say(say,true,art[want]+S.mood('sleepy','bunny'));
+    await dragGame(stage,c,{items:all(stage,'.part'),targets:[$('#bd')],ok:i=>i.dataset.k===want,miss:()=>c.say(oops),placed:()=>{s[want]=1;$('#bd').innerHTML=S.bed(s)}});
+    await praise(c,r?'Nice and warm!':'Teddy hugs!');
+  }
+  c.dots(3,2);$('#tk').innerHTML='';
+  c.say('Time to sleep! Tap the lamp to turn off the light.',true,S.lamp(true));
+  await choose([$('#lm'),$('#bd')],b=>b.id==='lm',()=>c.say('Tap the lamp!'));
+  $('#lm').innerHTML=S.lamp(false);$('#dk').classList.add('on');c.dots(3,3);
+  await c.say('Good night, Pip! Sweet dreams!');
+}
+
+/* ---------- Feelings Forest ---------- */
+const MOODS=['happy','sad','sleepy','silly'],WHO=['bunny','bear','cat','pig'];
+const kitty=k=>k==='cat'?'kitty':k;
+async function findMood(stage,c){
+  const rounds=shuffle(MOODS).slice(0,3),slots=shuffle([0,1,2]);
+  for(const [r,t] of rounds.entries()){
+    c.dots(3,r);
+    const who=shuffle(WHO);
+    stage.innerHTML=`<div class="row">${placeAt(t,shuffle(MOODS.filter(m=>m!==t)).slice(0,2),slots[r]).map((m,i)=>`<button class="tile face" data-m="${m}" aria-label="${m} ${kitty(who[i])}">${S.mood(m,who[i])}</button>`).join('')}</div>`;
+    gentle(stage,r,'.tile',e=>e.dataset.m===t);
+    c.say(`Who is ${t}? Tap the ${t} face!`,true,S.mood(t));
+    await choose(all(stage,'.tile'),b=>b.dataset.m===t,b=>c.say(`That friend is ${b.dataset.m}. Find the ${t} one!`));
+    await praise(c,`Yes! That friend is ${t}!`);
+  }
+}
+async function matchMood(stage,c){
+  const rounds=shuffle(MOODS).slice(0,3),slots=shuffle([0,1,2]);
+  for(const [r,t] of rounds.entries()){
+    c.dots(3,r);
+    const [me,...who]=shuffle(WHO);
+    stage.innerHTML=`${item('big',S.mood(t,me),`aria-label="${t} ${kitty(me)}"`)}<div class="row">${placeAt(t,shuffle(MOODS.filter(m=>m!==t)).slice(0,2),slots[r]).map((m,i)=>`<button class="tile fam" data-m="${m}" aria-label="${m} ${kitty(who[i])}">${S.mood(m,who[i])}</button>`).join('')}</div>`;
+    gentle(stage,r,'.tile',e=>e.dataset.m===t);
+    c.say(`The ${kitty(me)} is ${t}. Drag it to the friend who feels the same!`,true,S.mood(t)+S.mood(t));
+    await dragGame(stage,c,{items:all(stage,'.drag'),targets:all(stage,'.tile'),ok:(_,b)=>b.dataset.m===t,miss:(_,b)=>c.say(`That friend is ${b.dataset.m}. Who is ${t}?`),
+      placed:(_,b)=>b.insertAdjacentHTML('beforeend',`<span class="kid">${S.mood(t,me)}</span><span class="heart">\u2764\uFE0F</span>`)});
+    await praise(c,`They are both ${t}!`);
+  }
+}
+async function cheerUp(stage,c){
+  const NEED=[['balloon',S.balloonRed(),'lost a balloon'],['teddy',S.teddy(),'misses teddy'],['bandage',S.bandage(),'has a boo-boo'],['cookie',S.cookie('circle'),'is hungry']];
+  const rounds=shuffle(NEED).slice(0,3),slots=shuffle([0,1,2]),who=shuffle(WHO);
+  for(const [r,n] of rounds.entries()){
+    c.dots(3,r);
+    const [name,art,why]=n,w=who[r];
+    stage.innerHTML=`<div class="wish"><button class="sadone" id="sad" aria-label="sad ${kitty(w)}">${S.mood('sad',w)}</button><div class="bubble" id="bbl">${S.thought()}<span>${art}</span></div></div><div class="row mid">${placeAt(n,shuffle(NEED.filter(x=>x!==n)).slice(0,2),slots[r]).map(([k,a])=>item('part',a,`data-k="${k}" aria-label="${k}"`)).join('')}</div>`;
+    gentle(stage,r,'.part',e=>e.dataset.k===name);
+    c.say(`Oh no, the ${kitty(w)} is sad! The ${kitty(w)} ${why}. Can you help?`,true,S.mood('sad',w)+art);
+    await dragGame(stage,c,{items:all(stage,'.part'),targets:[$('#sad')],ok:i=>i.dataset.k===name,miss:()=>c.say(`Look at the bubble. The ${kitty(w)} wants the ${name}!`),
+      placed:()=>{$('#sad').innerHTML=S.mood('happy',w)+'<span class="heart">\u2764\uFE0F</span>';$('#bbl').style.visibility='hidden'}});
+    await praise(c,`Now the ${kitty(w)} is happy! You are so kind!`);
+  }
+}
+async function mirror(stage,c){
+  c.dots(1,0);
+  stage.innerHTML=`<div class="mirror" id="mr">${S.mood('plain','bunny')}</div><div class="row mid">${shuffle(MOODS).map(m=>`<button class="tile try" data-m="${m}" aria-label="${m} face">${S.mood(m)}</button>`).join('')}</div>`;
+  c.say('Tap a face! Pip will make it. Can you make it too?',true,S.mood('happy')+S.mood('silly'));
+  await tryAll(all(stage,'.try'),b=>{const m=b.dataset.m,box=$('#mr');box.innerHTML=S.mood(m,'bunny');pop(box);sfx.ding(MOODS.indexOf(m));c.say(`${cap(m)} face! Can you make a ${m} face?`)});
+  await c.wait(2600);c.dots(1,1);await praise(c,'You made all the faces!');
+}
+
+/* ---------- Head to Toe Hill ---------- */
+const PARTS={ears:['ears',[42,-4,116,84]],nose:['nose',[70,82,60,44]],tummy:['tummy',[52,134,96,92]],hands:['hand',[18,164,52,52]],feet:['toes',[50,228,100,52]]};
+const partCue=p=>`<span class="crop">${view(...PARTS[p][1],pipFig(),'cropped')}</span>`;
+async function touchParts(stage,c){
+  const rounds=shuffle(Object.keys(PARTS)).slice(0,4);
+  for(const [r,t] of rounds.entries()){
+    c.dots(4,r);
+    stage.innerHTML=`<div class="figure tall" id="fg"><div id="fig">${S.pip([])}</div>${zones(Object.keys(PARTS))}</div>`;
+    const word=PARTS[t][0];
+    c.say(`Where ${/s$/.test(word)?'are':'is'} Pip's ${word}? Tap Pip's ${word}!`,true,partCue(t));
+    await choose(all(stage,'.zone'),b=>b.dataset.p===t,b=>{const w=PARTS[b.dataset.p][0];c.say(`${/s$/.test(w)?'Those are':'That is'} Pip's ${w}. Find the ${word}!`)});
+    $('#fig').innerHTML=S.pip([],'happy');$('#fg').classList.add('giggle');
+    await praise(c,`Hee hee, that tickles! Where ${/s$/.test(word)?'are':'is'} your ${word}?`);
+  }
+}
+async function getDressed(stage,c){
+  const worn=[],rounds=[[['shirt','tummy'],['hat','head']],[['socks','feet'],['mittens','hands']],[['shoes','feet'],['scarf','neck']]];
+  const where={tummy:'tummy',head:'head',feet:'feet',hands:'hands',neck:'neck'};
+  for(const [r,things] of rounds.entries()){
+    c.dots(3,r);
+    const [a,b]=things.map(t=>t[0]);
+    await dress(stage,c,{worn,mood:'plain',things,say:`Help Pip get dressed! Drag the ${a} and the ${b} onto Pip.`,cue:S.pip([...worn,a,b],'happy'),
+      miss:i=>c.say(`${cap(i.dataset.k)} ${/s$/.test(i.dataset.k)?'go':'goes'} on Pip's ${where[i.dataset.p]}!`)});
+    await praise(c,r===2?'Pip is all dressed!':`The ${a} and the ${b} are on!`);
+  }
+}
+async function makeFace(stage,c){
+  c.dots(1,0);
+  const half=svg('100 100',`<ellipse cx="50" cy="60" rx="35" ry="33" ${FUR}/>`);
+  stage.innerHTML=`<div class="scene blank" id="bk">${half}</div>`;
+  c.say("Pip's face is missing! Drag each piece to its spot.",true,S.mood('happy','bunny'));
+  const ear=view(22,-4,56,46,`<ellipse cx="34" cy="20" rx="9" ry="22" ${FUR}/><ellipse cx="66" cy="20" rx="9" ry="22" ${FUR}/>`+E(34,21,4,14,'#f8bbd0')+E(66,21,4,14,'#f8bbd0'));
+  await fillIn(stage,c,$('#bk'),[['ears',ear,22,-12,56],['eyes',view(28,44,44,20,eyes(38,62,54,7)),28,40,44],['nose',view(38,56,24,16,nose(50,59,1.7)),38,56,24],['mouth',view(32,62,36,20,P('M34 65q16 24 32 0z','#c2185b')),32,73,36]],
+    (i,s)=>c.say(`That spot is for the ${s.dataset.k}. Try again!`));
+  pop($('#bk'));c.dots(1,1);await praise(c,'Hello, Pip! What a nice face!');
+}
+async function dance(stage,c){
+  c.dots(1,0);
+  const MOVES=[['jump','\u{1F998}'],['clap','\u{1F44F}'],['spin','\u{1F300}'],['wave','\u{1F44B}']];
+  stage.innerHTML=`<div class="figure" id="dn"><div id="fig">${S.pip(['shirt','shoes'],'happy')}</div></div><div class="row mid">${MOVES.map(([m,e])=>`<button class="tile move" data-m="${m}" aria-label="${m}">${e}</button>`).join('')}</div>`;
+  c.say("Let's dance! Tap a move, then do it with Pip!",true,S.pip(['shirt','shoes'],'happy')+'<b>\u{1F3B5}</b>');
+  const dn=$('#dn'),go=m=>{dn.className='figure';void dn.offsetWidth;dn.classList.add('m-'+m)};
+  await tryAll(all(stage,'.move'),b=>{go(b.dataset.m);sfx.yay();c.say(`${cap(b.dataset.m)}! Now you ${b.dataset.m}!`)});
+  await c.wait(2600);c.dots(1,1);
+  for(const [i,[m]] of MOVES.entries()){go(m);sfx.ding(i);await c.wait(900)}
+  await praise(c,'What a great dance!');
+}
+
+/* ---------- Vehicle Road ---------- */
+async function driveBus(stage,c){
+  const riders=shuffle(['cat','dog','pig','bear','frog','mouse']).slice(0,3),pts=[[10,76],[36,34],[62,76],[88,34]];
+  const d=i=>curveD(pts[i],pts[i+1]);
+  stage.innerHTML=`<div class="drive" id="dv"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${['tar','road2'].map(k=>[0,1,2].map(i=>`<path class="${k}" vector-effect="non-scaling-stroke" d="${d(i)}"/>`).join('')).join('')}</svg>${riders.map((a,i)=>`<button class="rider" style="left:${pts[i+1][0]}%;top:${pts[i+1][1]}%" aria-label="${a}">${S.animal(a)}</button>`).join('')}<div class="busb can" id="bus" role="button" aria-label="bus" style="left:${pts[0][0]}%;top:${pts[0][1]}%">${S.bus()}</div></div>`;
+  const bus=$('#bus'),els=all(stage,'.rider'),on=[];
+  for(const [i,a] of riders.entries()){
+    c.dots(3,i);
+    c.say(`Drive the bus to the ${kitty(a)}!`,true,S.bus(on)+S.animal(a));
+    const f=follow($('#dv'),bus,curvePts(pts[i],pts[i+1]),c);
+    els[i].classList.add('next');els[i].onclick=f.walk;
+    await f.done;
+    els[i].remove();on.push(a);bus.innerHTML=S.bus(on);pop(bus);sfx.yay();
+    await c.say(`${cap(W[i+1])}! The ${kitty(a)} is on the bus!`);
+  }
+  c.dots(3,3);bus.classList.add('away');
+  await praise(c,'Beep beep! Everyone is on the bus!');
+}
+async function dump(stage,c){
+  for(let r=0;r<2;r++){
+    c.dots(2,r);
+    const extra=r?shuffle([['duck',S.duck()],['apple',S.apple()],['flower',S.flower()]]).slice(0,2):[];
+    let n=0;
+    stage.innerHTML=`<button class="scene truck" id="tk" aria-label="dump truck">${S.dumptruck(0)}</button><div class="row mid">${shuffle([...Array(3).fill(['rock',S.rock()]),...extra]).map(([k,a])=>item('part',a,`data-k="${k}" aria-label="${k}"`)).join('')}</div>`;
+    c.say(r?'More rocks! Put only the rocks in the truck.':'Load the dump truck! Drag the rocks into the truck.',true,S.rock().repeat(3)+S.dumptruck(0));
+    await dragGame(stage,c,{need:3,items:all(stage,'.part'),targets:[$('#tk')],ok:i=>i.dataset.k==='rock',miss:i=>c.say(`That is ${/^[aeiou]/.test(i.dataset.k)?'an':'a'} ${i.dataset.k}! We need rocks.`),
+      placed:(_,t,left)=>{n++;t.innerHTML=S.dumptruck(n);if(left)c.say(cap(W[n])+'!')}});
+    $('#tk').classList.add('chugoff');
+    await praise(c,'Three rocks! Vroom, vroom!');
+  }
+}
+async function stopGo(stage,c){
+  stage.innerHTML=`<div class="street"><button class="tlight" id="tl" aria-label="traffic light">${S.light('red')}</button><div class="lane"></div><button class="gocar" id="gc" aria-label="car">${S.car(COL.blue)}</button></div>`;
+  const car=$('#gc'),tl=$('#tl');let green=false,go=null;
+  car.onpointerdown=tl.onpointerdown=()=>{
+    if(green&&go){green=false;car.classList.remove('hint');go()}
+    else if(!car.classList.contains('rolling')){nudge(car);sfx.boop();c.say('Red means stop! Wait for green.')}
+  };
+  for(let r=0;r<3;r++){
+    c.dots(3,r);
+    tl.innerHTML=S.light('red');pop(tl);
+    c.say('Red light! Red means stop. Wait...',true,S.light('red')+'<b>\u270B</b>');
+    await c.wait(3200+r*600);
+    tl.innerHTML=S.light('green');pop(tl);sfx.ding(3);green=true;car.classList.add('hint');
+    c.say('Green light! Tap the car to go!',true,S.light('green')+S.car(COL.blue));
+    await new Promise(res=>go=res);
+    car.classList.add('rolling');car.style.left=[34,62,110][r]+'%';
+    await praise(c,'Go, go, go!');
+    car.classList.remove('rolling');
+  }
+  c.dots(3,3);
+}
+async function whereGo(stage,c){
+  const V=[['car','road',S.car(),'on the road','placeRoad'],['boat','water',S.toyboat(),'on the water','placeWater'],['plane','sky',S.plane(),'in the sky','placeSky'],['train','tracks',S.engine(),'on the tracks','placeTracks']];
+  const rounds=shuffle(V).slice(0,3),slots=shuffle([0,1,2]);
+  for(const [r,v] of rounds.entries()){
+    c.dots(3,r);
+    const [name,place,art,where]=v;
+    stage.innerHTML=`${item('big veh',art,`aria-label="${name}"`)}<div class="row">${placeAt(v,shuffle(V.filter(x=>x!==v)).slice(0,2),slots[r]).map(x=>`<button class="tile" data-p="${x[1]}" aria-label="${x[1]}">${S[x[4]]()}</button>`).join('')}</div>`;
+    gentle(stage,r,'.tile',e=>e.dataset.p===place);
+    c.say(`Where does the ${name} go? Drag it there!`,true,art+S[v[4]]());
+    await dragGame(stage,c,{items:all(stage,'.drag'),targets:all(stage,'.tile'),ok:(_,t)=>t.dataset.p===place,miss:(_,t)=>c.say(`${t.dataset.p==="tracks"?"Those are":"That is"} the ${t.dataset.p}. The ${name} goes ${where}!`),
+      placed:(_,t)=>t.insertAdjacentHTML('beforeend',`<span class="parked">${art}</span>`)});
+    await praise(c,`The ${name} goes ${where}!`);
+  }
+}
+
+/* ---------- Weather Hill ---------- */
+async function puddles(stage,c){
+  c.dots(5,0);
+  const spots=[[16,30],[50,22],[84,34],[30,74],[70,78]];
+  stage.innerHTML=`<div class="yard">${spots.map(([x,y])=>`<button class="pud" style="left:${x}%;top:${y}%" data-x="${x}" data-y="${y}" aria-label="puddle">${S.puddle()}</button>`).join('')}<div class="hopper" id="hp" style="left:50%;top:56%">${S.pip(['shoes','hat'],'happy')}</div></div>`;
+  c.say('It rained! Tap the puddles to splash!',true,S.puddle()+S.splash());
+  let k=0;const hp=$('#hp');
+  await new Promise(res=>all(stage,'.pud').forEach(b=>b.onpointerdown=()=>{
+    b.onpointerdown=null;k++;c.dots(5,k);
+    hp.style.left=b.dataset.x+'%';hp.style.top=b.dataset.y+'%';sfx.boop();
+    setTimeout(()=>{if(!c.live())return;sfx.pop();b.innerHTML=S.splash();b.classList.add('splashed')},380);
+    c.say(k<5?`Splash! ${cap(W[k])}!`:'Splash! Five!');if(k===5)res();
+  }));
+  await c.wait(1200);await praise(c,'Splish, splash!');
+}
+async function snowman(stage,c){
+  c.dots(2,0);
+  stage.innerHTML='<div class="scene snowbox" id="sn"></div>';
+  c.say("Let's build a snowman! Big, medium and small.",true,`<span class="snowcue">${S.snowface()}${S.snowball()}${S.snowball()}</span>`);
+  const oops=()=>c.say('That one does not fit there. Look at the size!');
+  await fillIn(stage,c,$('#sn'),[['big',S.snowball(),20,55,60,1.25],['medium',S.snowball(),27,27,46,.95],['small',S.snowface(),34,4,32,.7]],oops);
+  await praise(c,'A snowman!');
+  c.dots(2,1);
+  c.say('He needs a hat, a nose and a scarf!',true,S.loose('hat')+S.carrotNose()+S.loose('scarf'));
+  await fillIn(stage,c,$('#sn'),[['hat',S.loose('hat'),32,-14,36],['nose',S.carrotNose(),47,17,20],['scarf',S.loose('scarf'),30,28,42]],(i)=>c.say(`Where does the ${i.dataset.k} go?`));
+  pop($('#sn'));await praise(c,'Hello, snowman!');
+}
+async function weatherWear(stage,c){
+  const SKY={rain:['umbrella','It is raining!','S'],snow:['scarf','It is snowing! Brr!'],sun:['sunhat','It is hot and sunny!']};
+  const sky={rain:()=>S.cloud(1,'#b0bec5'),snow:S.flake,sun:S.sunny},name={umbrella:'umbrella',scarf:'warm scarf',sunhat:'sun hat'};
+  const falling={rain:'\u{1F4A7}',snow:'\u2744\uFE0F'},slots=shuffle([0,1,2]);
+  for(const [r,w] of shuffle(Object.keys(SKY)).entries()){
+    c.dots(3,r);
+    const [need,line]=SKY[w];
+    stage.innerHTML=`<div class="wx ${w}">${falling[w]?Array.from({length:14},(_,i)=>`<i style="left:${(i*7.3+2).toFixed(1)}%;animation-delay:-${(i*.77%2.4).toFixed(2)}s">${falling[w]}</i>`).join(''):''}</div><div class="skyrow"><div class="skyart">${sky[w]()}</div><button class="figure" id="fg" aria-label="Pip"><div id="fig">${S.pip([],'sad')}</div></button></div><div class="row mid">${placeAt(need,Object.keys(name).filter(k=>k!==need),slots[r]).map(k=>item('cloth '+k,S.loose(k),`data-k="${k}" aria-label="${name[k]}"`)).join('')}</div>`;
+    gentle(stage,r,'.cloth',e=>e.dataset.k===need);
+    c.say(`${line} What does Pip need?`,true,sky[w]()+S.loose(need));
+    await dragGame(stage,c,{items:all(stage,'.cloth'),targets:[$('#fg')],ok:i=>i.dataset.k===need,miss:i=>c.say(`Not the ${name[i.dataset.k]}. ${line}`),scale:()=>.8,placed:()=>$('#fig').innerHTML=S.pip([need],'happy')});
+    await praise(c,`The ${name[need]}! Just right!`);
+  }
+}
+async function grow(stage,c){
+  for(let r=0;r<2;r++){
+    c.dots(2,r);
+    const n=3+r,cols=shuffle(['#e53935','#ff5c8a','#8e44ad','#fb8c00','#1e88e5']);
+    stage.innerHTML=`${item('raincloud',S.cloud(1,'#eceff1'),'aria-label="rain cloud"')}<div class="row beds">${cols.slice(0,n).map(k=>`<div class="seed" data-c="${k}">${S.sprout()}</div>`).join('')}</div>`;
+    c.say(r?'More thirsty plants! Rain on them all!':'The plants are thirsty! Move the rain cloud over them.',true,S.cloud(1,'#b0bec5')+S.sprout());
+    await scrub(stage,c,{tool:stage.querySelector('.raincloud'),spots:all(stage,'.seed'),near:(b,x)=>Math.abs(x-b.left-b.width/2)<b.width*.6,
+      keep:s=>{s.innerHTML=S.bloom(s.dataset.c);pop(s)},each:()=>c.say('It grew!')});
+    await praise(c,'Look at all the flowers!');
+  }
+}
+
+/* ---------- Helper House ---------- */
+async function tidy(stage,c){
+  c.dots(2,0);
+  const toys=[['ball',S.ball()],['teddy',S.teddy()],['block',S.toyblock()],['duck',S.duck()]];
+  stage.innerHTML=`<button class="scene toybox" aria-label="toy box">${S.toybox()}</button><div class="row mid">${shuffle(toys).map(([k,a])=>item('part',a,`data-k="${k}" aria-label="${k}"`)).join('')}</div>`;
+  c.say('Clean-up time! Put the toys in the toy box.',true,S.ball()+S.teddy()+S.toybox());
+  await dragGame(stage,c,{need:4,items:all(stage,'.part'),targets:all(stage,'.toybox'),ok:()=>true,placed:(i,_,left)=>{if(left)c.say(`The ${i.dataset.k} is in!`)}});
+  await praise(c,'All tidy!');
+  c.dots(2,1);
+  const [[a,artA],[b,artB]]=shuffle(toys).slice(0,2);
+  stage.innerHTML=`<div class="row mid">${[[a,artA,COL.orange],[b,artB,COL.purple]].map(([k,art,col])=>`<button class="binb" data-k="${k}" aria-label="${k} bin">${S.bin(art,col)}</button>`).join('')}</div><div class="row mid">${shuffle([[a,artA],[a,artA],[b,artB],[b,artB]]).map(([k,art])=>item('part',art,`data-k="${k}" aria-label="${k}"`)).join('')}</div>`;
+  c.say('Now sort the toys! Match the picture on the bin.',true,artA+S.bin(artA,COL.orange));
+  await dragGame(stage,c,{need:4,items:all(stage,'.part'),targets:all(stage,'.binb'),ok:(i,t)=>i.dataset.k===t.dataset.k,miss:(i)=>c.say(`Look for the ${i.dataset.k} on the bin!`),placed:(_,t,left)=>{if(left)c.say(pick(PRAISE))}});
+  await praise(c,'What a good helper!');
+}
+async function socks(stage,c){
+  const rounds=shuffle(SOCK).slice(0,3),slots=shuffle([0,1,2]);
+  for(const [r,s] of rounds.entries()){
+    c.dots(3,r);
+    const art=S.sock(...s);
+    stage.innerHTML=`<div class="row line">${placeAt(s,shuffle(SOCK.filter(x=>x!==s)).slice(0,2),slots[r]).map(x=>`<button class="hung" data-c="${x[0]}" aria-label="${x[0]} sock">${S.sock(...x)}</button>`).join('')}</div>${item('big sockie',art,`aria-label="${s[0]} sock"`)}`;
+    gentle(stage,r,'.hung',e=>e.dataset.c===s[0]);
+    c.say('Find the sock that looks the same! Drag it to its match.',true,art+art);
+    await dragGame(stage,c,{items:all(stage,'.sockie'),targets:all(stage,'.hung'),ok:(_,t)=>t.dataset.c===s[0],miss:(_,t)=>c.say(`That sock is ${t.dataset.c}. Find the ${s[0]} one!`),scale:(e,t,a,z)=>z.width/a.width,
+      placed:(_,t)=>{t.classList.add('pair');t.insertAdjacentHTML('beforeend',art)}});
+    await praise(c,`Two ${s[0]} socks! A pair!`);
+  }
+}
+async function table(stage,c){
+  c.dots(1,0);
+  stage.innerHTML='<div class="scene mat" id="mt"></div>';
+  c.say("Let's set the table! Drag each thing to its spot.",true,S.dish()+S.cup()+S.spoon());
+  await fillIn(stage,c,$('#mt'),[['plate',S.dish(),30,16,40],['cup',S.cup(),78,4,19],['spoon',S.spoon(),69,46,26],['fork',S.fork(),4,28,26]],(i,s)=>c.say(`That spot is for the ${s.dataset.k}!`));
+  c.dots(1,1);$('#mt').insertAdjacentHTML('beforeend',`<div class="meal">${S.apple()}${S.carrot()}</div>`);
+  await praise(c,'Time to eat! Thank you for helping!');
+}
+async function dishes(stage,c){
+  const jobs=[['plate',S.dish(),[[34,34],[64,40],[48,68]]],['cup',S.cup(),[[32,44],[58,50],[42,74]]]];
+  for(const [r,[name,art,pts]] of jobs.entries()){
+    c.dots(2,r);
+    stage.innerHTML=`<div class="scene dishy">${art}${pts.map(([x,y],i)=>spot(S.dirt(['#b5651d','#7cb342','#fb8c00'][i]),x,y,22)).join('')}</div>${item('part',S.sponge(),'aria-label="sponge"')}`;
+    c.say(`Wash the ${name}! Rub it with the sponge.`,true,S.sponge()+art);
+    await scrub(stage,c,{tool:stage.querySelector('.part'),spots:all(stage,'.spot'),each:()=>c.say('Scrub, scrub!')});
+    await praise(c,`The ${name} is clean!`);
+  }
+}
+
 const PATHS={
   count:{name:'Counting Woods',bg:'woods',card:'c-count',art:S.woods,sticker:S.countSticker,
     intro:"Welcome to Counting Woods! Let's count together.",
@@ -1006,6 +1612,24 @@ const PATHS={
   letter:{name:'Letter Lake',bg:'lake',card:'c-letter',art:S.lake,sticker:S.letterSticker,
     intro:"Welcome to Letter Lake! Let's find letters.",
     stops:[{name:'Letter fishing',icon:()=>S.fish(COL.orange),play:fishing},{name:'Frog hop',icon:()=>S.animal('frog'),play:frogHop},{name:'A is for apple',icon:S.ball,play:letterPics},{name:'Trace a letter',icon:S.letterSticker,play:trace}]},
+  bed:{name:'Bedtime Trail',bg:'night',card:'c-bed',art:S.bedScene,sticker:S.bedSticker,
+    intro:"Welcome to Bedtime Trail! Let's help Pip get ready for bed.",
+    stops:[{name:'Brush teeth',icon:S.toothbrush,play:teeth},{name:'Bath time',icon:S.duck,play:bath},{name:'Pajamas on',icon:()=>S.loose('pjtop'),play:pajamas},{name:'Tuck Pip in',icon:S.moon,play:tuck}]},
+  feel:{name:'Feelings Forest',bg:'forest',card:'c-feel',art:S.feelScene,sticker:S.feelSticker,
+    intro:"Welcome to Feelings Forest! Let's see how our friends feel.",
+    stops:[{name:'Find the face',icon:()=>S.mood('happy'),play:findMood},{name:'Same feelings',icon:()=>S.mood('sleepy','cat'),play:matchMood},{name:'Cheer up a friend',icon:S.teddy,play:cheerUp},{name:'Funny faces',icon:()=>S.mood('silly'),play:mirror}]},
+  body:{name:'Head to Toe Hill',bg:'hill',card:'c-body',art:S.bodyScene,sticker:S.bodySticker,
+    intro:"Welcome to Head to Toe Hill! Let's find Pip's nose and toes.",
+    stops:[{name:'Touch and tickle',icon:()=>S.mood('happy','bunny'),play:touchParts},{name:'Get dressed',icon:()=>S.loose('shirt'),play:getDressed},{name:'Make a face',icon:()=>S.mood('plain','bunny'),play:makeFace},{name:'Wiggle dance',icon:()=>S.pip(['shirt','shoes'],'happy'),play:dance}]},
+  road:{name:'Vehicle Road',bg:'town',card:'c-road',art:S.roadScene,sticker:S.roadSticker,
+    intro:"Welcome to Vehicle Road! Beep beep!",
+    stops:[{name:'Drive the bus',icon:()=>S.bus(),play:driveBus},{name:'Load the truck',icon:()=>S.dumptruck(3),play:dump},{name:'Stop and go',icon:()=>S.light('green'),play:stopGo},{name:'Places to go',icon:S.plane,play:whereGo}]},
+  weather:{name:'Weather Hill',bg:'weather',card:'c-weather',art:S.weatherScene,sticker:S.weatherSticker,
+    intro:"Welcome to Weather Hill! Rain, snow and sun!",
+    stops:[{name:'Puddle splash',icon:S.puddle,play:puddles},{name:'Build a snowman',icon:S.snowface,play:snowman},{name:'Dress for the weather',icon:()=>S.loose('umbrella'),play:weatherWear},{name:'Grow the flowers',icon:()=>S.cloud(1,'#b0bec5'),play:grow}]},
+  help:{name:'Helper House',bg:'room',card:'c-help',art:S.helpScene,sticker:S.helpSticker,
+    intro:"Welcome to Helper House! Let's help out.",
+    stops:[{name:'Toy clean-up',icon:S.toybox,play:tidy},{name:'Match the socks',icon:()=>S.sock('red','stripes'),play:socks},{name:'Set the table',icon:S.dish,play:table},{name:'Wash the dishes',icon:S.sponge,play:dishes}]},
 };
 
 /* ---------- screens ---------- */
@@ -1015,11 +1639,20 @@ function title(){
 }
 function home(greet){
   const stars=k=>`<div class="stars">${st.done[k].map(d=>`<span>${S.star(d?'#ffd23f':'#ffffff55')}</span>`).join('')}</div>`;
-  show(`<div class="scr sky"><div class="paths">${Object.entries(PATHS).map(([k,p])=>`<button class="card ${p.card}" data-k="${k}"><div class="art">${p.art()}</div><b>${p.name}</b>${stars(k)}</button>`).join('')}</div><div class="shelf"><button class="friendbtn" id="friend" aria-label="Pick your friend">${buddy()}</button>${Object.entries(PATHS).map(([k,p])=>`<div class="stk ${st.stickers.includes(k)?'':'off'}" aria-label="${p.name} sticker">${p.sticker()}</div>`).join('')}</div></div>`);
+  /* six big cards at a time; the round arrow or a swipe turns the page */
+  const PER=6,keys=Object.keys(PATHS),pages=Math.ceil(keys.length/PER),pg=Math.min(st.page||0,pages-1),now=keys.slice(pg*PER,pg*PER+PER);
+  const turn=(d,name,label)=>pg+d>=0&&pg+d<pages?`<button class="turn ${name}" data-d="${d}" aria-label="${label}">${I.arrow}</button>`:'';
+  show(`<div class="scr sky"><div class="paths">${now.map(k=>{const p=PATHS[k];return`<button class="card ${p.card}" data-k="${k}"><div class="art">${p.art()}</div><b>${p.name}</b>${stars(k)}</button>`}).join('')}</div><div class="shelf">${turn(-1,'prev','Back to the first paths')}<button class="friendbtn" id="friend" aria-label="Pick your friend">${buddy()}</button>${now.map(k=>`<div class="stk ${st.stickers.includes(k)?'':'off'}" aria-label="${PATHS[k].name} sticker">${PATHS[k].sticker()}</div>`).join('')}${turn(1,'','More paths')}</div></div>`);
   const c=ctx();
   c.say(greet?"Hi! I'm Pip the bunny. Pick a path!":'Pick a path!',true);
+  const flip=d=>{if(pg+d<0||pg+d>=pages)return;st.page=pg+d;save();sfx.pop();home()};
   $('#friend').onclick=pickFriend;
-  app.querySelectorAll('.card').forEach(b=>b.onclick=()=>{pop(b);trail(b.dataset.k,true)});
+  app.querySelectorAll('.turn').forEach(b=>b.onclick=()=>flip(+b.dataset.d));
+  const grid=app.querySelector('.paths');let x0=null,swiped=false;
+  grid.onpointerdown=e=>{x0=e.clientX;swiped=false};
+  grid.onpointermove=e=>{if(x0===null||Math.abs(e.clientX-x0)<70)return;swiped=true;const d=e.clientX<x0?1:-1;x0=null;flip(d)};
+  grid.onpointerup=grid.onpointercancel=()=>{x0=null};
+  app.querySelectorAll('.card').forEach(b=>b.onclick=()=>{if(swiped)return;pop(b);trail(b.dataset.k,true)});
 }
 function pickFriend(){
   show(`<div class="scr sky title"><div class="pickbox">${Object.entries(FRIENDS).map(([k,[n,art]])=>`<button class="${k===buddyKey()?'on':''}" data-k="${k}" aria-label="${n}">${art()}</button>`).join('')}</div></div>`);
@@ -1028,14 +1661,54 @@ function pickFriend(){
 }
 /* path points in % of the trail box: start, the four stops, then the flag */
 const PTS=[[6,72],[22,38],[40,72],[58,36],[76,62],[93,32]];
-const seg=i=>{const a=PTS[i],b=PTS[i+1],m=(a[0]+b[0])/2;return[a,[m,a[1]],[m,b[1]],b]};
-const segD=i=>{const[a,c1,c2,b]=seg(i);return`M${a} C${c1} ${c2} ${b}`};
-const ROAD=`M${PTS[0]} `+PTS.slice(1).map((_,i)=>{const[,c1,c2,b]=seg(i);return`C${c1} ${c2} ${b}`}).join(' ');
-function segPts(i,n=60){const[a,b,c2,d]=seg(i);return Array.from({length:n},(_,j)=>{const t=j/(n-1),u=1-t,w=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];return[0,1].map(k=>w[0]*a[k]+w[1]*b[k]+w[2]*c2[k]+w[3]*d[k])})}
+/* a smooth bend from a to b: as an SVG path, and as points to move along */
+const bend=(a,b)=>{const m=(a[0]+b[0])/2;return[a,[m,a[1]],[m,b[1]],b]};
+const curveD=(a,b)=>{const[p,c1,c2,q]=bend(a,b);return`M${p} C${c1} ${c2} ${q}`};
+function curvePts(from,to,n=60){const[a,b,c2,d]=bend(from,to);return Array.from({length:n},(_,j)=>{const t=j/(n-1),u=1-t,w=[u*u*u,3*u*u*t,3*u*t*t,t*t*t];return[0,1].map(k=>w[0]*a[k]+w[1]*b[k]+w[2]*c2[k]+w[3]*d[k])})}
+const ROAD=PTS.slice(1).map((p,i)=>curveD(PTS[i],p)).join(' ');
+/* drag el along the points sp (in % of layer). Tapping el, or calling walk, moves it there by itself. */
+function follow(layer,el,sp,c,delay=2200){
+  const last=sp.length-1;let cur=0,drag=null,walking=false,arrive;
+  const done=new Promise(r=>arrive=r);
+  const px=(p,r)=>[p[0]/100*r.width,p[1]/100*r.height];
+  const place=j=>{cur=j;el.style.left=sp[j][0]+'%';el.style.top=sp[j][1]+'%'};
+  const reach=()=>{walking=true;drag=null;place(last);el.classList.remove('can','held');el.onpointerdown=el.onpointermove=el.onpointerup=el.onpointercancel=null;arrive()};
+  const walk=()=>{
+    if(walking)return;walking=true;el.classList.remove('can');el.classList.add('held');
+    const j0=cur,t0=performance.now(),dur=Math.max(350,(last-j0)*16);
+    const f=now=>{if(!c.live())return;const p=Math.min(1,Math.max(0,now-t0)/dur);place(Math.round(j0+(last-j0)*p));if(p<1)requestAnimationFrame(f);else reach()};
+    requestAnimationFrame(f);
+  };
+  el.classList.add('can');
+  hintLoop(layer,()=>{const r=layer.getBoundingClientRect(),h=el.offsetHeight;return sp.slice(cur).map(p=>{const q=px(p,r);return[q[0],q[1]-h*.6]})},c,()=>!!drag||walking,delay);
+  el.onpointerdown=e=>{
+    if(walking||drag)return;e.preventDefault();
+    try{el.setPointerCapture(e.pointerId)}catch(_){}
+    const r=layer.getBoundingClientRect(),a=px(sp[cur],r);
+    drag={id:e.pointerId,ox:e.clientX-r.left-a[0],oy:e.clientY-r.top-a[1],sx:e.clientX,sy:e.clientY,moved:false};
+    el.classList.remove('can');el.classList.add('held');sfx.pop();
+  };
+  el.onpointermove=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>12)drag.moved=true;
+    const r=layer.getBoundingClientRect(),x=e.clientX-r.left-drag.ox,y=e.clientY-r.top-drag.oy;
+    let best=cur,bd=Infinity;
+    for(let j=Math.max(0,cur-12);j<=Math.min(last,cur+12);j++){const q=px(sp[j],r),dd=(q[0]-x)**2+(q[1]-y)**2;if(dd<bd){bd=dd;best=j}}
+    if(best!==cur){if((best/6|0)>(cur/6|0))sfx.ding(Math.min(4,best/15|0));place(best)}
+    if(cur>=last-3)reach();
+  };
+  el.onpointerup=el.onpointercancel=e=>{
+    if(!drag||e.pointerId!==drag.id)return;
+    const tap=!drag.moved&&e.type==='pointerup';drag=null;
+    if(walking)return;
+    if(tap||cur>=last*.75)walk();else{el.classList.remove('held');el.classList.add('can')}
+  };
+  return{walk,done};
+}
 function trail(k,arrive){
   const P=PATHS[k],d=st.done[k],allDone=d.every(Boolean),nx=allDone?4:d.indexOf(0),at=allDone?5:nx;
   show(`<div class="scr ${P.bg}"><div class="bar"><button class="ico" id="home" aria-label="Home">${I.home}</button><h2>${P.name}</h2><button class="ico" id="snd" aria-label="Say it again">${I.sound}</button></div>
-  <div class="trail" id="trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="road" vector-effect="non-scaling-stroke" d="${ROAD}"/><path class="road2" vector-effect="non-scaling-stroke" d="${ROAD}"/>${allDone?'':`<path class="ahead" vector-effect="non-scaling-stroke" d="${segD(nx)}"/>`}</svg>
+  <div class="trail" id="trail"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="road" vector-effect="non-scaling-stroke" d="${ROAD}"/><path class="road2" vector-effect="non-scaling-stroke" d="${ROAD}"/>${allDone?'':`<path class="ahead" vector-effect="non-scaling-stroke" d="${curveD(PTS[nx],PTS[nx+1])}"/>`}</svg>
   ${P.stops.map((s,i)=>`<button class="stopb ${d[i]?'done':''} ${i===nx?'next':''}" style="left:${PTS[i+1][0]}%;top:${PTS[i+1][1]}%" data-i="${i}" aria-label="${s.name}">${s.icon()}${d[i]?`<span class="badge">${S.star()}</span>`:''}</button>`).join('')}
   <div class="flag" style="left:${PTS[5][0]}%;top:${PTS[5][1]}%">${S.flag()}</div>
   <div class="guide ${allDone?'':'can'}" id="pip" role="button" aria-label="your ${buddyName()}" style="left:${PTS[at][0]}%;top:${PTS[at][1]}%">${buddy()}</div></div>
@@ -1051,42 +1724,8 @@ function trail(k,arrive){
     return;
   }
   /* drag Pip along the path to the next stop; tapping Pip, the next stop or Go walks Pip there */
-  const sp=segPts(nx),last=sp.length-1;let cur=0,drag=null,walking=false;
-  const px=(p,r)=>[p[0]/100*r.width,p[1]/100*r.height];
-  const place=j=>{cur=j;pip.style.left=sp[j][0]+'%';pip.style.top=sp[j][1]+'%'};
-  const reach=()=>{
-    walking=true;drag=null;place(last);pip.classList.remove('can','held');
-    pop(stops[nx]);sfx.yay();c.wait(500).then(()=>runStop(k,nx));
-  };
-  const walk=()=>{
-    if(walking)return;walking=true;pip.classList.remove('can');pip.classList.add('held');
-    const j0=cur,t0=performance.now(),dur=Math.max(350,(last-j0)*16);
-    const f=now=>{if(!c.live())return;const p=Math.min(1,(now-t0)/dur);place(Math.round(j0+(last-j0)*p));if(p<1)requestAnimationFrame(f);else reach()};
-    requestAnimationFrame(f);
-  };
-  hintLoop(tr,()=>{const r=tr.getBoundingClientRect(),h=pip.offsetHeight;return sp.slice(cur).map(p=>{const q=px(p,r);return[q[0],q[1]-h*.6]})},c,()=>!!drag||walking,1500);
-  pip.onpointerdown=e=>{
-    if(walking||drag)return;e.preventDefault();
-    try{pip.setPointerCapture(e.pointerId)}catch(_){}
-    const r=tr.getBoundingClientRect(),a=px(sp[cur],r);
-    drag={id:e.pointerId,ox:e.clientX-r.left-a[0],oy:e.clientY-r.top-a[1],sx:e.clientX,sy:e.clientY,moved:false};
-    pip.classList.remove('can');pip.classList.add('held');sfx.pop();
-  };
-  pip.onpointermove=e=>{
-    if(!drag||e.pointerId!==drag.id)return;
-    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>12)drag.moved=true;
-    const r=tr.getBoundingClientRect(),x=e.clientX-r.left-drag.ox,y=e.clientY-r.top-drag.oy;
-    let best=cur,bd=Infinity;
-    for(let j=Math.max(0,cur-12);j<=Math.min(last,cur+12);j++){const q=px(sp[j],r),dd=(q[0]-x)**2+(q[1]-y)**2;if(dd<bd){bd=dd;best=j}}
-    if(best!==cur){if((best/6|0)>(cur/6|0))sfx.ding(Math.min(4,best/15|0));place(best)}
-    if(cur>=last-3)reach();
-  };
-  pip.onpointerup=pip.onpointercancel=e=>{
-    if(!drag||e.pointerId!==drag.id)return;
-    const tap=!drag.moved&&e.type==='pointerup';drag=null;
-    if(walking)return;
-    if(tap||cur>=last*.75)walk();else{pip.classList.remove('held');pip.classList.add('can')}
-  };
+  const {walk,done}=follow(tr,pip,curvePts(PTS[nx],PTS[nx+1]),c,1500);
+  done.then(()=>{if(!c.live())return;pop(stops[nx]);sfx.yay();c.wait(500).then(()=>runStop(k,nx))});
   $('#go').onclick=walk;
   stops.forEach((b,i)=>b.onclick=()=>{
     if(i===nx)walk();
